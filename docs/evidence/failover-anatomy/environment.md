@@ -127,3 +127,15 @@ Use `python3 matrix.py smoke FAULT --version VERSION --profile PROFILE
 --helper MODE --out DIRECTORY` with the table values and a fresh directory
 for each check. The CLI records and these functional checks carry no
 weight in the five repetitions per cell.
+
+## Timed replay (2026-12-12 UTC)
+
+The [single replay](replay-01/run.json) ran on Linux 7.0.0-48-generic
+using the FRR 8.4.4 router and Ubuntu endpoint images above. The host
+collector and all four containers shared logical CPUs 0–7 (four performance
+cores with SMT) and 16–23 (eight efficiency cores). Containers had 128
+CPU shares each. The reserved window ran from 20:28:23 to 20:32:31 UTC,
+exited successfully and had no recorded overlap or preemption.
+The fault window was 230 s inside that reservation. No application load
+ran during the fault. Historical results use a different deployment and
+CPU allocation.

@@ -1,13 +1,16 @@
 # Why did the primary route last 230 seconds?
 
-The [archived drill](replay.md) timed out with home still using the primary
-tunnel. Its records cannot establish whether one-way loss, graceful restart
-(GR) helper mode or their combination explains the timeout. The local replay
-and the paired trials answer different parts of that question.
+The [local replay](replay.md#result-on-2026-12-12) reproduced the 230 s
+timeout on home. Cloud switched at +173.631 s, yet all 2,299 ping
+observations timed out. Home received another keepalive and its primary
+BGP session remained Established. Neither side showed a stale primary
+path in 230 samples per router. The replay alone cannot establish whether
+graceful restart (GR) helper mode was necessary. The archived run lacks
+the live GR state and exact drop rule.
 
 | Question | Observation |
 | --- | --- |
-| Did home keep the primary for 230 s with one-way loss and helper enabled? | Pending |
+| Did home keep the primary for 230 s with one-way loss and helper enabled? | Yes, in the single ping-only replay. No home withdrawal or switch. |
 | Which directions and helper modes reproduced that outcome under load? | Pending |
 | After both routes switched, how long did GET, Report and a TCP echo take? | Pending |
 | Did a TCP probe detect a forwarding black hole with stable BGP and BFD? | Pending |

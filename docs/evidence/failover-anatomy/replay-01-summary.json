@@ -1,0 +1,180 @@
+{
+  "run": {
+    "smoke": false,
+    "version": "8.4.4",
+    "profile": "baseline",
+    "helper": "on",
+    "fault": "F1a",
+    "window_s": 230,
+    "kernel": "7.0.0-48-generic",
+    "cpus": "0-7,16-23",
+    "status": "complete",
+    "result": {
+      "lost": 2299,
+      "samples": 2299,
+      "r-home": "primary",
+      "r-cloud": "switched",
+      "home_timeout": true
+    }
+  },
+  "fault": {
+    "start_ns": 10926812463862,
+    "realtime_ns": 1797107317719546458,
+    "applied_ns": 10926813820323,
+    "commands": [
+      [
+        "iptables",
+        "-w",
+        "5",
+        "-I",
+        "OUTPUT",
+        "1",
+        "-d",
+        "10.212.0.3",
+        "-p",
+        "udp",
+        "--sport",
+        "27201",
+        "--dport",
+        "27201",
+        "-m",
+        "comment",
+        "--comment",
+        "oppw-F1a",
+        "-j",
+        "DROP"
+      ]
+    ],
+    "cutoff_ns": 11156812463862
+  },
+  "injection_ms": 1.356,
+  "drops": [
+    "[1749:271192] -A OUTPUT -d 10.212.0.3/32 -p udp -m udp --sport 27201 --dport 27201 -m comment --comment oppw-F1a -j DROP"
+  ],
+  "routes": {
+    "r-home": {
+      "outcome": "primary",
+      "backup_ms": null,
+      "primary_restored_ms": null,
+      "final": "primary",
+      "withdrawals": 0,
+      "stale_timer_s": 360,
+      "stale_samples": 0,
+      "samples": 230,
+      "gaps": 0
+    },
+    "r-cloud": {
+      "outcome": "switched",
+      "backup_ms": 173631.453,
+      "primary_restored_ms": null,
+      "final": "backup",
+      "withdrawals": 0,
+      "stale_timer_s": 360,
+      "stale_samples": 0,
+      "samples": 230,
+      "gaps": 0
+    },
+    "first_notification": [
+      "r-cloud"
+    ],
+    "both_backup_ms": null
+  },
+  "primary_peers": {
+    "r-home": {
+      "peer": "10.212.4.2",
+      "gr": {
+        "endOfRibSend": {
+          "ipv4Unicast": true
+        },
+        "endOfRibRecv": {
+          "ipv4Unicast": true
+        },
+        "localGrMode": "Helper*",
+        "remoteGrMode": "Helper",
+        "rBit": true,
+        "nBit": true,
+        "timers": {
+          "configuredRestartTimer": 120,
+          "receivedRestartTimer": 120
+        },
+        "ipv4Unicast": {
+          "fBit": false,
+          "endOfRibStatus": {
+            "endOfRibSend": true,
+            "endOfRibSentAfterUpdate": false,
+            "endOfRibRecv": true
+          },
+          "timers": {
+            "stalePathTimer": 360
+          }
+        }
+      },
+      "up_ms": 8000,
+      "last_read_ms": 6000,
+      "established": 1,
+      "dropped": 0,
+      "keepalive_ms": 60000,
+      "hold_ms": 180000,
+      "last_reset": "No AFI/SAFI activated for peer",
+      "sent": [],
+      "events": []
+    },
+    "r-cloud": {
+      "peer": "10.212.4.1",
+      "gr": {
+        "endOfRibSend": {
+          "ipv4Unicast": true
+        },
+        "endOfRibRecv": {
+          "ipv4Unicast": true
+        },
+        "localGrMode": "Helper*",
+        "remoteGrMode": "Helper",
+        "rBit": true,
+        "nBit": true,
+        "timers": {
+          "configuredRestartTimer": 120,
+          "receivedRestartTimer": 120
+        },
+        "ipv4Unicast": {
+          "fBit": false,
+          "endOfRibStatus": {
+            "endOfRibSend": true,
+            "endOfRibSentAfterUpdate": false,
+            "endOfRibRecv": true
+          },
+          "timers": {
+            "stalePathTimer": 360
+          }
+        }
+      },
+      "up_ms": 8000,
+      "last_read_ms": 6000,
+      "established": 1,
+      "dropped": 0,
+      "keepalive_ms": 60000,
+      "hold_ms": 180000,
+      "last_reset": "BGP Notification send",
+      "sent": [
+        {
+          "ms": 173560.752,
+          "line": "2026/12/12 20:31:31.280298 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.212.4.1 4/0 (Hold Timer Expired) 0 bytes"
+        }
+      ],
+      "events": [
+        {
+          "ms": 173631.453,
+          "state": "backup"
+        }
+      ]
+    }
+  },
+  "fping": {
+    "samples": 2299,
+    "lost": 2299,
+    "gap_ms": 230006.326,
+    "gap_censored": true
+  },
+  "first_loss_ms": 178.695,
+  "next_reply_ms": null
+}

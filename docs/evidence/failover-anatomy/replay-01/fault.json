@@ -1,0 +1,30 @@
+{
+  "start_ns": 10926812463862,
+  "realtime_ns": 1797107317719546458,
+  "applied_ns": 10926813820323,
+  "commands": [
+    [
+      "iptables",
+      "-w",
+      "5",
+      "-I",
+      "OUTPUT",
+      "1",
+      "-d",
+      "10.212.0.3",
+      "-p",
+      "udp",
+      "--sport",
+      "27201",
+      "--dport",
+      "27201",
+      "-m",
+      "comment",
+      "--comment",
+      "oppw-F1a",
+      "-j",
+      "DROP"
+    ]
+  ],
+  "cutoff_ns": 11156812463862
+}

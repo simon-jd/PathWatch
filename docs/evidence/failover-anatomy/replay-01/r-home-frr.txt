@@ -1,0 +1,9 @@
+2026/12/12 20:28:25.548707 ZEBRA: [VTVCM-Y2NW3] Configuration Read in Took: 00:00:00
+2026/12/12 20:28:25.548753 BGP: [VTVCM-Y2NW3] Configuration Read in Took: 00:00:00
+2026/12/12 20:28:25.548795 BFD: [VTVCM-Y2NW3] Configuration Read in Took: 00:00:00
+2026/12/12 20:28:29.678928 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.212.4.6(r-cloud) in vrf default Up
+2026/12/12 20:28:29.679852 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.212.4.2(r-cloud) in vrf default Up
+2026/12/12 20:28:30.779625 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.212.4.2 in vrf default
+2026/12/12 20:28:30.780245 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.212.4.6 in vrf default
+2026/12/12 20:28:31.279368 BGP: [MCWSV-FHNYK] %MAXPFX: No. of IPv4 Unicast prefix received from 10.212.4.6(r-cloud) reaches 1, max 1
+2026/12/12 20:28:31.279384 BGP: [MCWSV-FHNYK] %MAXPFX: No. of IPv4 Unicast prefix received from 10.212.4.2(r-cloud) reaches 1, max 1

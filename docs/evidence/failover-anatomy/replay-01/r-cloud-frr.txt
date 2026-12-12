@@ -1,0 +1,11 @@
+2026/12/12 20:28:25.677234 ZEBRA: [VTVCM-Y2NW3] Configuration Read in Took: 00:00:00
+2026/12/12 20:28:25.677282 BGP: [VTVCM-Y2NW3] Configuration Read in Took: 00:00:00
+2026/12/12 20:28:25.677317 BFD: [VTVCM-Y2NW3] Configuration Read in Took: 00:00:00
+2026/12/12 20:28:29.679050 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.212.4.5(r-home) in vrf default Up
+2026/12/12 20:28:29.679150 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.212.4.1(r-home) in vrf default Up
+2026/12/12 20:28:30.879305 BGP: [MCWSV-FHNYK] %MAXPFX: No. of IPv4 Unicast prefix received from 10.212.4.1(r-home) reaches 1, max 1
+2026/12/12 20:28:30.879322 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.212.4.1 in vrf default
+2026/12/12 20:28:30.879400 BGP: [MCWSV-FHNYK] %MAXPFX: No. of IPv4 Unicast prefix received from 10.212.4.5(r-home) reaches 1, max 1
+2026/12/12 20:28:30.879409 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.212.4.5 in vrf default
+2026/12/12 20:31:31.280298 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.212.4.1 4/0 (Hold Timer Expired) 0 bytes
+2026/12/12 20:31:31.280341 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.212.4.1(r-home) in vrf default Down BGP Notification send

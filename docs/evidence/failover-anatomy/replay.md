@@ -94,3 +94,37 @@ measurement window supplying `OP_MEASURE_CPUS`.
 ```bash
 python3 replay.py replay --out "${OUT:?}/one-way-baseline"
 ```
+
+## Result on 2026-12-12
+
+**Reproduced on home.** The [kernel trace on home](replay-01/r-home-route.jsonl)
+contains only the monitor checks and shutdown marker. The remote LAN stayed
+on `pw-wg0`. [Cloud](replay-01/r-cloud-route.jsonl) installed backup at
++173.631 s. No simultaneous switch occurred. All 2,299 in-window
+[fping observations](replay-01/client-fping.jsonl) were timeouts. The
+last reply preceded injection by 6.326 ms, so the unfinished gap was at
+least 230.006 s. The [OUTPUT counter](replay-01/iptables.txt) recorded
+1,749 dropped packets. It counts outer UDP packets, not ping attempts.
+
+| Time from injection | Primary session evidence |
+| --- | --- |
+| Before injection | [Both peers](replay-01/before.json) showed 8 s uptime, a 6 s last-read age, 60/180 s timers, `Helper*` and a 360 s stale-path timer. |
+| +51.087 to +52.083 s | Successive [home samples](replay-01/r-home-bgp.jsonl) show received keepalives increasing from 1 to 2 and last-read age falling from 57 s to 0. The [cloud count](replay-01/r-cloud-bgp.jsonl) stayed at 1. These are sample completion times. |
+| +173.561 s | [Cloud logged](replay-01/r-cloud-frr.txt) a Hold Timer Expired NOTIFICATION send. [Home](replay-01/r-home-frr.txt) logged no send. |
+| +230 s | The [terminal snapshot](replay-01/after.json) shows home still Established with last-read age 178 s and zero NOTIFICATIONs received. Cloud was in Connect. |
+
+Home had a valid primary path and an Established primary session in all
+230 in-window BGP samples. Neither side showed a stale primary path in
+its 230 samples. The reverse keepalive refreshed home's hold timer,
+leaving its last read younger than 180 s at the deadline. The cloud send
+does not establish delivery. This explains why home could still prefer
+the primary without any observed GR stale retention. The trace ends too
+early to assign an eventual home switch time. This single observation
+cannot establish whether helper mode was necessary or how the archived
+failure unfolded.
+
+[Run summary](replay-01-summary.json) · [Inputs and traces](replay-01/) ·
+[Environment](environment.md#timed-replay-2026-12-12-utc).
+The copy removes a trailing space from one FRR line and omits the empty
+observer error file. Recompute the summary here with
+`python3 summarize.py replay replay-01`.

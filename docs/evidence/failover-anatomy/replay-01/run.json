@@ -1,0 +1,18 @@
+{
+  "smoke": false,
+  "version": "8.4.4",
+  "profile": "baseline",
+  "helper": "on",
+  "fault": "F1a",
+  "window_s": 230,
+  "kernel": "7.0.0-48-generic",
+  "cpus": "0-7,16-23",
+  "status": "complete",
+  "result": {
+    "lost": 2299,
+    "samples": 2299,
+    "r-home": "primary",
+    "r-cloud": "switched",
+    "home_timeout": true
+  }
+}

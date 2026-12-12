@@ -1,0 +1,653 @@
+{
+  "r-home": {
+    "start_ns": 11156812637841,
+    "kernel": [
+      {
+        "dst": "10.212.3.0/29",
+        "nhid": 12,
+        "gateway": "10.212.4.2",
+        "dev": "pw-wg0",
+        "protocol": "bgp",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "route": {
+      "prefix": "10.212.3.0/29",
+      "version": 2,
+      "paths": [
+        {
+          "aspath": {
+            "string": "65010",
+            "segments": [
+              {
+                "type": "as-sequence",
+                "list": [
+                  65010
+                ]
+              }
+            ],
+            "length": 1
+          },
+          "origin": "IGP",
+          "metric": 0,
+          "locPrf": 100,
+          "valid": true,
+          "version": 2,
+          "lastUpdate": {
+            "epoch": 1797107311,
+            "string": "Sat Dec 12 20:28:31 2026\n"
+          },
+          "nexthops": [
+            {
+              "ip": "10.212.4.6",
+              "hostname": "r-cloud",
+              "afi": "ipv4",
+              "metric": 0,
+              "accessible": true,
+              "used": true
+            }
+          ],
+          "peer": {
+            "peerId": "10.212.4.6",
+            "routerId": "10.212.4.2",
+            "hostname": "r-cloud",
+            "type": "external"
+          }
+        },
+        {
+          "aspath": {
+            "string": "65010",
+            "segments": [
+              {
+                "type": "as-sequence",
+                "list": [
+                  65010
+                ]
+              }
+            ],
+            "length": 1
+          },
+          "origin": "IGP",
+          "metric": 0,
+          "locPrf": 200,
+          "valid": true,
+          "version": 2,
+          "bestpath": {
+            "overall": true,
+            "selectionReason": "Local Pref"
+          },
+          "lastUpdate": {
+            "epoch": 1797107311,
+            "string": "Sat Dec 12 20:28:31 2026\n"
+          },
+          "nexthops": [
+            {
+              "ip": "10.212.4.2",
+              "hostname": "r-cloud",
+              "afi": "ipv4",
+              "metric": 0,
+              "accessible": true,
+              "used": true
+            }
+          ],
+          "peer": {
+            "peerId": "10.212.4.2",
+            "routerId": "10.212.4.2",
+            "hostname": "r-cloud",
+            "type": "external"
+          }
+        }
+      ]
+    },
+    "neighbors": {
+      "10.212.4.2": {
+        "remoteAs": 65010,
+        "localAs": 64512,
+        "nbrExternalLink": true,
+        "localRole": "undefined",
+        "remoteRole": "undefined",
+        "hostname": "r-cloud",
+        "bgpVersion": 4,
+        "remoteRouterId": "10.212.4.2",
+        "localRouterId": "10.212.4.1",
+        "bgpState": "Established",
+        "bgpTimerUpMsec": 238000,
+        "bgpTimerUpString": "00:03:58",
+        "bgpTimerUpEstablishedEpoch": 1797107309,
+        "bgpTimerLastRead": 178000,
+        "bgpTimerLastWrite": 58000,
+        "bgpInUpdateElapsedTimeMsecs": 236000,
+        "bgpTimerConfiguredHoldTimeMsecs": 180000,
+        "bgpTimerConfiguredKeepAliveIntervalMsecs": 60000,
+        "bgpTimerHoldTimeMsecs": 180000,
+        "bgpTimerKeepAliveIntervalMsecs": 60000,
+        "extendedOptionalParametersLength": false,
+        "bgpTimerConfiguredConditionalAdvertisementsSec": 60,
+        "neighborCapabilities": {
+          "4byteAs": "advertisedAndReceived",
+          "extendedMessage": "advertisedAndReceived",
+          "addPath": {
+            "ipv4Unicast": {
+              "rxAdvertisedAndReceived": true
+            }
+          },
+          "longLivedGracefulRestart": "advertisedAndReceived",
+          "longLivedGracefulRestartByPeer": {},
+          "routeRefresh": "advertisedAndReceivedOldNew",
+          "enhancedRouteRefresh": "advertisedAndReceived",
+          "multiprotocolExtensions": {
+            "ipv4Unicast": {
+              "advertisedAndReceived": true
+            }
+          },
+          "hostName": {
+            "advHostName": "r-home",
+            "advDomainName": "n/a",
+            "rcvHostName": "r-cloud",
+            "rcvDomainName": "n/a"
+          },
+          "gracefulRestart": "advertisedAndReceived",
+          "gracefulRestartRemoteTimerMsecs": 120000,
+          "addressFamiliesByPeer": "none"
+        },
+        "gracefulRestartInfo": {
+          "endOfRibSend": {
+            "ipv4Unicast": true
+          },
+          "endOfRibRecv": {
+            "ipv4Unicast": true
+          },
+          "localGrMode": "Helper*",
+          "remoteGrMode": "Helper",
+          "rBit": true,
+          "nBit": true,
+          "timers": {
+            "configuredRestartTimer": 120,
+            "receivedRestartTimer": 120
+          },
+          "ipv4Unicast": {
+            "fBit": false,
+            "endOfRibStatus": {
+              "endOfRibSend": true,
+              "endOfRibSentAfterUpdate": false,
+              "endOfRibRecv": true
+            },
+            "timers": {
+              "stalePathTimer": 360
+            }
+          }
+        },
+        "messageStats": {
+          "depthInq": 0,
+          "depthOutq": 0,
+          "opensSent": 2,
+          "opensRecv": 1,
+          "notificationsSent": 0,
+          "notificationsRecv": 0,
+          "updatesSent": 4,
+          "updatesRecv": 4,
+          "keepalivesSent": 4,
+          "keepalivesRecv": 2,
+          "routeRefreshSent": 3,
+          "routeRefreshRecv": 3,
+          "capabilitySent": 0,
+          "capabilityRecv": 0,
+          "totalSent": 13,
+          "totalRecv": 10
+        },
+        "minBtwnAdvertisementRunsTimerMsecs": 0,
+        "updateSource": "10.212.4.1",
+        "addressFamilyInfo": {
+          "ipv4Unicast": {
+            "updateGroupId": 1,
+            "subGroupId": 1,
+            "packetQueueLength": 0,
+            "commAttriSentToNbr": "extendedAndStandard",
+            "inboundPathPolicyConfig": true,
+            "outboundPathPolicyConfig": true,
+            "routeMapForIncomingAdvertisements": "IMPORT0",
+            "routeMapForOutgoingAdvertisements": "EXPORT",
+            "acceptedPrefixCounter": 1,
+            "sentPrefixCounter": 1,
+            "prefixAllowedMax": 1,
+            "prefixAllowedWarningThresh": 75
+          }
+        },
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "lastResetTimerMsecs": 242000,
+        "lastResetDueTo": "No AFI/SAFI activated for peer",
+        "lastResetCode": 30,
+        "externalBgpNbrMaxHopsAway": 1,
+        "hostLocal": "10.212.4.1",
+        "portLocal": 179,
+        "hostForeign": "10.212.4.2",
+        "portForeign": 38101,
+        "nexthop": "10.212.4.1",
+        "nexthopGlobal": "::",
+        "nexthopLocal": "::",
+        "bgpConnection": "sharedNetwork",
+        "connectRetryTimer": 120,
+        "estimatedRttInMsecs": 3,
+        "readThread": "on",
+        "writeThread": "on"
+      },
+      "10.212.4.6": {
+        "remoteAs": 65010,
+        "localAs": 64512,
+        "nbrExternalLink": true,
+        "localRole": "undefined",
+        "remoteRole": "undefined",
+        "hostname": "r-cloud",
+        "bgpVersion": 4,
+        "remoteRouterId": "10.212.4.2",
+        "localRouterId": "10.212.4.1",
+        "bgpState": "Established",
+        "bgpTimerUpMsec": 238000,
+        "bgpTimerUpString": "00:03:58",
+        "bgpTimerUpEstablishedEpoch": 1797107309,
+        "bgpTimerLastRead": 58000,
+        "bgpTimerLastWrite": 58000,
+        "bgpInUpdateElapsedTimeMsecs": 236000,
+        "bgpTimerConfiguredHoldTimeMsecs": 180000,
+        "bgpTimerConfiguredKeepAliveIntervalMsecs": 60000,
+        "bgpTimerHoldTimeMsecs": 180000,
+        "bgpTimerKeepAliveIntervalMsecs": 60000,
+        "extendedOptionalParametersLength": false,
+        "bgpTimerConfiguredConditionalAdvertisementsSec": 60,
+        "neighborCapabilities": {
+          "4byteAs": "advertisedAndReceived",
+          "extendedMessage": "advertisedAndReceived",
+          "addPath": {
+            "ipv4Unicast": {
+              "rxAdvertisedAndReceived": true
+            }
+          },
+          "longLivedGracefulRestart": "advertisedAndReceived",
+          "longLivedGracefulRestartByPeer": {},
+          "routeRefresh": "advertisedAndReceivedOldNew",
+          "enhancedRouteRefresh": "advertisedAndReceived",
+          "multiprotocolExtensions": {
+            "ipv4Unicast": {
+              "advertisedAndReceived": true
+            }
+          },
+          "hostName": {
+            "advHostName": "r-home",
+            "advDomainName": "n/a",
+            "rcvHostName": "r-cloud",
+            "rcvDomainName": "n/a"
+          },
+          "gracefulRestart": "advertisedAndReceived",
+          "gracefulRestartRemoteTimerMsecs": 120000,
+          "addressFamiliesByPeer": "none"
+        },
+        "gracefulRestartInfo": {
+          "endOfRibSend": {
+            "ipv4Unicast": true
+          },
+          "endOfRibRecv": {
+            "ipv4Unicast": true
+          },
+          "localGrMode": "Helper*",
+          "remoteGrMode": "Helper",
+          "rBit": true,
+          "nBit": true,
+          "timers": {
+            "configuredRestartTimer": 120,
+            "receivedRestartTimer": 120
+          },
+          "ipv4Unicast": {
+            "fBit": false,
+            "endOfRibStatus": {
+              "endOfRibSend": true,
+              "endOfRibSentAfterUpdate": false,
+              "endOfRibRecv": true
+            },
+            "timers": {
+              "stalePathTimer": 360
+            }
+          }
+        },
+        "messageStats": {
+          "depthInq": 0,
+          "depthOutq": 0,
+          "opensSent": 2,
+          "opensRecv": 1,
+          "notificationsSent": 0,
+          "notificationsRecv": 0,
+          "updatesSent": 4,
+          "updatesRecv": 4,
+          "keepalivesSent": 4,
+          "keepalivesRecv": 4,
+          "routeRefreshSent": 3,
+          "routeRefreshRecv": 3,
+          "capabilitySent": 0,
+          "capabilityRecv": 0,
+          "totalSent": 13,
+          "totalRecv": 12
+        },
+        "minBtwnAdvertisementRunsTimerMsecs": 0,
+        "updateSource": "10.212.4.5",
+        "addressFamilyInfo": {
+          "ipv4Unicast": {
+            "updateGroupId": 1,
+            "subGroupId": 1,
+            "packetQueueLength": 0,
+            "commAttriSentToNbr": "extendedAndStandard",
+            "inboundPathPolicyConfig": true,
+            "outboundPathPolicyConfig": true,
+            "routeMapForIncomingAdvertisements": "IMPORT1",
+            "routeMapForOutgoingAdvertisements": "EXPORT",
+            "acceptedPrefixCounter": 1,
+            "sentPrefixCounter": 1,
+            "prefixAllowedMax": 1,
+            "prefixAllowedWarningThresh": 75
+          }
+        },
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "lastResetTimerMsecs": 242000,
+        "lastResetDueTo": "No AFI/SAFI activated for peer",
+        "lastResetCode": 30,
+        "externalBgpNbrMaxHopsAway": 1,
+        "hostLocal": "10.212.4.5",
+        "portLocal": 179,
+        "hostForeign": "10.212.4.6",
+        "portForeign": 35469,
+        "nexthop": "10.212.4.5",
+        "nexthopGlobal": "::",
+        "nexthopLocal": "::",
+        "bgpConnection": "sharedNetwork",
+        "connectRetryTimer": 120,
+        "estimatedRttInMsecs": 3,
+        "readThread": "on",
+        "writeThread": "on"
+      }
+    },
+    "bfd": [],
+    "end_ns": 11157060190042
+  },
+  "r-cloud": {
+    "start_ns": 11157060193965,
+    "kernel": [
+      {
+        "dst": "10.212.2.0/29",
+        "nhid": 15,
+        "gateway": "10.212.4.5",
+        "dev": "pw-wg1",
+        "protocol": "bgp",
+        "metric": 20,
+        "flags": []
+      }
+    ],
+    "route": {
+      "prefix": "10.212.2.0/29",
+      "version": 3,
+      "paths": [
+        {
+          "aspath": {
+            "string": "64512",
+            "segments": [
+              {
+                "type": "as-sequence",
+                "list": [
+                  64512
+                ]
+              }
+            ],
+            "length": 1
+          },
+          "origin": "IGP",
+          "metric": 0,
+          "locPrf": 100,
+          "valid": true,
+          "version": 3,
+          "bestpath": {
+            "overall": true,
+            "selectionReason": "First path received"
+          },
+          "lastUpdate": {
+            "epoch": 1797107311,
+            "string": "Sat Dec 12 20:28:31 2026\n"
+          },
+          "nexthops": [
+            {
+              "ip": "10.212.4.5",
+              "hostname": "r-home",
+              "afi": "ipv4",
+              "metric": 0,
+              "accessible": true,
+              "used": true
+            }
+          ],
+          "peer": {
+            "peerId": "10.212.4.5",
+            "routerId": "10.212.4.1",
+            "hostname": "r-home",
+            "type": "external"
+          }
+        }
+      ]
+    },
+    "neighbors": {
+      "10.212.4.1": {
+        "remoteAs": 64512,
+        "localAs": 65010,
+        "nbrExternalLink": true,
+        "localRole": "undefined",
+        "remoteRole": "undefined",
+        "hostname": "r-home",
+        "bgpVersion": 4,
+        "remoteRouterId": "0.0.0.0",
+        "localRouterId": "10.212.4.2",
+        "bgpState": "Connect",
+        "bgpTimerLastRead": 237000,
+        "bgpTimerLastWrite": 59000,
+        "bgpInUpdateElapsedTimeMsecs": 11157000,
+        "bgpTimerConfiguredHoldTimeMsecs": 180000,
+        "bgpTimerConfiguredKeepAliveIntervalMsecs": 60000,
+        "bgpTimerHoldTimeMsecs": 180000,
+        "bgpTimerKeepAliveIntervalMsecs": 60000,
+        "extendedOptionalParametersLength": false,
+        "bgpTimerConfiguredConditionalAdvertisementsSec": 60,
+        "gracefulRestartInfo": {
+          "endOfRibSend": {},
+          "endOfRibRecv": {},
+          "localGrMode": "Helper*",
+          "remoteGrMode": "NotApplicable",
+          "rBit": false,
+          "nBit": false,
+          "timers": {
+            "configuredRestartTimer": 120,
+            "receivedRestartTimer": 120
+          }
+        },
+        "messageStats": {
+          "depthInq": 0,
+          "depthOutq": 0,
+          "opensSent": 1,
+          "opensRecv": 1,
+          "notificationsSent": 1,
+          "notificationsRecv": 0,
+          "updatesSent": 4,
+          "updatesRecv": 4,
+          "keepalivesSent": 4,
+          "keepalivesRecv": 1,
+          "routeRefreshSent": 3,
+          "routeRefreshRecv": 3,
+          "capabilitySent": 0,
+          "capabilityRecv": 0,
+          "totalSent": 13,
+          "totalRecv": 9
+        },
+        "minBtwnAdvertisementRunsTimerMsecs": 0,
+        "updateSource": "10.212.4.2",
+        "addressFamilyInfo": {
+          "ipv4Unicast": {
+            "commAttriSentToNbr": "extendedAndStandard",
+            "inboundPathPolicyConfig": true,
+            "outboundPathPolicyConfig": true,
+            "routeMapForIncomingAdvertisements": "IMPORT0",
+            "routeMapForOutgoingAdvertisements": "EXPORT",
+            "acceptedPrefixCounter": 0,
+            "prefixAllowedMax": 1,
+            "prefixAllowedWarningThresh": 75
+          }
+        },
+        "connectionsEstablished": 1,
+        "connectionsDropped": 1,
+        "lastResetTimerMsecs": 57000,
+        "lastErrorCodeSubcode": "0400",
+        "lastNotificationReason": "Hold Timer Expired",
+        "lastNotificationHardReset": false,
+        "lastResetDueTo": "BGP Notification send",
+        "lastResetCode": 14,
+        "externalBgpNbrMaxHopsAway": 1,
+        "hostLocal": "Unknown",
+        "portLocal": -1,
+        "hostForeign": "Unknown",
+        "portForeign": -1,
+        "connectRetryTimer": 120,
+        "nextConnectTimerDueInMsecs": 64000,
+        "readThread": "off",
+        "writeThread": "off"
+      },
+      "10.212.4.5": {
+        "remoteAs": 64512,
+        "localAs": 65010,
+        "nbrExternalLink": true,
+        "localRole": "undefined",
+        "remoteRole": "undefined",
+        "hostname": "r-home",
+        "bgpVersion": 4,
+        "remoteRouterId": "10.212.4.1",
+        "localRouterId": "10.212.4.2",
+        "bgpState": "Established",
+        "bgpTimerUpMsec": 239000,
+        "bgpTimerUpString": "00:03:59",
+        "bgpTimerUpEstablishedEpoch": 1797107309,
+        "bgpTimerLastRead": 59000,
+        "bgpTimerLastWrite": 59000,
+        "bgpInUpdateElapsedTimeMsecs": 237000,
+        "bgpTimerConfiguredHoldTimeMsecs": 180000,
+        "bgpTimerConfiguredKeepAliveIntervalMsecs": 60000,
+        "bgpTimerHoldTimeMsecs": 180000,
+        "bgpTimerKeepAliveIntervalMsecs": 60000,
+        "extendedOptionalParametersLength": false,
+        "bgpTimerConfiguredConditionalAdvertisementsSec": 60,
+        "neighborCapabilities": {
+          "4byteAs": "advertisedAndReceived",
+          "extendedMessage": "advertisedAndReceived",
+          "addPath": {
+            "ipv4Unicast": {
+              "rxAdvertisedAndReceived": true
+            }
+          },
+          "longLivedGracefulRestart": "advertisedAndReceived",
+          "longLivedGracefulRestartByPeer": {},
+          "routeRefresh": "advertisedAndReceivedOldNew",
+          "enhancedRouteRefresh": "advertisedAndReceived",
+          "multiprotocolExtensions": {
+            "ipv4Unicast": {
+              "advertisedAndReceived": true
+            }
+          },
+          "hostName": {
+            "advHostName": "r-cloud",
+            "advDomainName": "n/a",
+            "rcvHostName": "r-home",
+            "rcvDomainName": "n/a"
+          },
+          "gracefulRestart": "advertisedAndReceived",
+          "gracefulRestartRemoteTimerMsecs": 120000,
+          "addressFamiliesByPeer": "none"
+        },
+        "gracefulRestartInfo": {
+          "endOfRibSend": {
+            "ipv4Unicast": true
+          },
+          "endOfRibRecv": {
+            "ipv4Unicast": true
+          },
+          "localGrMode": "Helper*",
+          "remoteGrMode": "Helper",
+          "rBit": true,
+          "nBit": true,
+          "timers": {
+            "configuredRestartTimer": 120,
+            "receivedRestartTimer": 120
+          },
+          "ipv4Unicast": {
+            "fBit": false,
+            "endOfRibStatus": {
+              "endOfRibSend": true,
+              "endOfRibSentAfterUpdate": false,
+              "endOfRibRecv": true
+            },
+            "timers": {
+              "stalePathTimer": 360
+            }
+          }
+        },
+        "messageStats": {
+          "depthInq": 0,
+          "depthOutq": 0,
+          "opensSent": 1,
+          "opensRecv": 1,
+          "notificationsSent": 0,
+          "notificationsRecv": 0,
+          "updatesSent": 4,
+          "updatesRecv": 4,
+          "keepalivesSent": 4,
+          "keepalivesRecv": 4,
+          "routeRefreshSent": 3,
+          "routeRefreshRecv": 3,
+          "capabilitySent": 0,
+          "capabilityRecv": 0,
+          "totalSent": 12,
+          "totalRecv": 12
+        },
+        "minBtwnAdvertisementRunsTimerMsecs": 0,
+        "updateSource": "10.212.4.6",
+        "addressFamilyInfo": {
+          "ipv4Unicast": {
+            "updateGroupId": 1,
+            "subGroupId": 1,
+            "packetQueueLength": 0,
+            "commAttriSentToNbr": "extendedAndStandard",
+            "inboundPathPolicyConfig": true,
+            "outboundPathPolicyConfig": true,
+            "routeMapForIncomingAdvertisements": "IMPORT1",
+            "routeMapForOutgoingAdvertisements": "EXPORT",
+            "acceptedPrefixCounter": 1,
+            "sentPrefixCounter": 1,
+            "prefixAllowedMax": 1,
+            "prefixAllowedWarningThresh": 75
+          }
+        },
+        "connectionsEstablished": 1,
+        "connectionsDropped": 0,
+        "lastResetTimerMsecs": 243000,
+        "lastResetDueTo": "Waiting for peer OPEN",
+        "lastResetCode": 32,
+        "externalBgpNbrMaxHopsAway": 1,
+        "hostLocal": "10.212.4.6",
+        "portLocal": 35469,
+        "hostForeign": "10.212.4.5",
+        "portForeign": 179,
+        "nexthop": "10.212.4.6",
+        "nexthopGlobal": "::",
+        "nexthopLocal": "::",
+        "bgpConnection": "sharedNetwork",
+        "connectRetryTimer": 120,
+        "estimatedRttInMsecs": 6,
+        "readThread": "on",
+        "writeThread": "on"
+      }
+    },
+    "bfd": [],
+    "end_ns": 11157310366799
+  }
+}
