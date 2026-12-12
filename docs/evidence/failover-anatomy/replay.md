@@ -57,7 +57,7 @@ iptables -w 5 -I OUTPUT 1 -d 10.212.0.3 -p udp --sport 27201 --dport 27201 -m co
   The rule stays installed through both final snapshots and counter
   collection. Teardown removes the disposable namespaces.
 * Inspect the two `*-frr.txt` logs for the first primary-peer
-  `%NOTIFICATION: sent` after injection. Compare both routers' wall stamps,
+  `%NOTIFICATION: sent` or `%NOTIFICATION(Hard Reset): sent` after injection. Compare both routers' wall stamps,
   reporting ties or missing evidence explicitly. Review `*-bgp.jsonl` for
   the primary path's stale flag, GR timers and neighbor state. The roughly
   one-second samples can miss brief stale periods. Keep vtysh errors as

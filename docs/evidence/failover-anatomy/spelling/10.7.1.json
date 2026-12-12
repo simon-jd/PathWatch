@@ -1,0 +1,27 @@
+[
+  {
+    "command": "bgp graceful-restart disable",
+    "exit": 0,
+    "output": "",
+    "running": [
+      "bgp graceful-restart disable-eor"
+    ],
+    "modes": {
+      "10.212.4.2": "Helper*",
+      "10.212.4.6": "Helper*"
+    }
+  },
+  {
+    "command": "bgp graceful-restart-disable",
+    "exit": 0,
+    "output": "Graceful restart configuration changed, reset all peers to take effect",
+    "running": [
+      "bgp graceful-restart-disable",
+      "bgp graceful-restart disable-eor"
+    ],
+    "modes": {
+      "10.212.4.2": "Disable*",
+      "10.212.4.6": "Disable*"
+    }
+  }
+]

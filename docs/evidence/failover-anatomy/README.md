@@ -79,3 +79,36 @@ The short querygen run is a connectivity check and supplies no trial data.
 [Replay protocol and decision rule](replay.md) documents the archived
 timeout, local fault, observation window and functional checks. The replay
 uses a fresh lab and is separate from the repeated application-load trials.
+
+## Matrix
+
+The [trial protocol](matrix.md) defines the workloads, pair order, endpoints
+and interpretation of every timeout. Run the separate replay first. Build
+the additional lab client from this directory with the same absolute
+`LAB_BIN` as above.
+
+```bash
+bash build-load.sh
+python3 -m unittest test_matrix
+python3 matrix.py list
+python3 spelling.py --out "${OUT:?}/spelling"
+python3 matrix.py smoke F4 --helper on --out "${OUT:?}/short-f4"
+```
+
+For a full unit, use a fresh directory and an exclusive measurement window
+that supplies `OP_MEASURE_CPUS` to the collector and all four containers.
+For example, inside that window:
+
+```bash
+python3 matrix.py unit tuned-F1a-a --out "${OUT:?}/tuned-F1a-a"
+```
+
+The first column of `matrix.py list` gives the unit names in order. Each
+unit has its own `order.json` and numbered trial directories. Keep raw
+directories outside the checkout. A trial's `run.json` contains its inputs,
+kernel, CPUs, capture status and reduced observations. Recompute a complete
+trial from its traces in this directory with:
+
+```bash
+python3 -c 'import json, sys, pathlib, results; print(json.dumps(results.analyze(pathlib.Path(sys.argv[1])), indent=2))' "${OUT:?}/tuned-F1a-a/01"
+```

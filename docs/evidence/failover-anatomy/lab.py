@@ -97,7 +97,7 @@ class Lab:
         flags = ["-i"] if stdin is not None else []
         return docker("exec", *flags, self.ids[node], *cmd, stdin=stdin)
 
-    def create(self, version):
+    def create(self, version, *, load=False):
         cpus = os.getenv("OP_MEASURE_CPUS") or os.getenv("OP_DEV_CPUS_NOW") or os.getenv("LAB_CPUS")
         if not cpus:
             raise ValueError("set LAB_CPUS to a reserved CPU set")
@@ -121,6 +121,8 @@ class Lab:
                        nets[link], self.ids[router])
             binary = ("querygen", "echo")[side]
             mount = f"type=bind,src={binaries / binary},dst=/opt/{binary},readonly"
+            if load and host == "client":
+                run.extend(["--mount", f"type=bind,src={binaries / 'load'},dst=/opt/load,readonly"])
             cmd = ["tail", ENDPOINT_IMAGE, "-f", "/dev/null"] if side == 0 else ["/opt/echo", ENDPOINT_IMAGE]
             self.ids[host] = docker(*run, "--name", PREFIX + host, "--hostname", host,
                                     "--ip", BRIDGES[local] + ".3", "--mount", mount, "--entrypoint", *cmd)

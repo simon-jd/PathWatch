@@ -51,10 +51,11 @@ def watch(lab, out, node, kind, target):
 
 
 @contextmanager
-def observers(lab, out):
+def observers(lab, out, *, traffic=False):
     """Only begin warmup once both netlink streams have witnessed a deletion."""
     with ExitStack() as stack:
-        jobs = [stack.enter_context(watch(lab, out, "client", "fping", SERVER))]
+        kinds = ("load", "tcp", "fping") if traffic else ("fping",)
+        jobs = [stack.enter_context(watch(lab, out, "client", kind, SERVER)) for kind in kinds]
         for side, node in enumerate(ROUTERS):
             for kind in ("route", "bgp"):
                 jobs.append(stack.enter_context(watch(lab, out, node, kind, lan(1 - side))))
@@ -69,15 +70,16 @@ def observers(lab, out):
         yield jobs
 
 
-def snapshot(lab):
+def snapshot(lab, stopped=None):
     result = {}
     for side, node in enumerate(ROUTERS):
         prefix = lan(1 - side)
+        absent = {"error": "bgpd intentionally stopped"} if node == stopped else None
         result[node] = {
             "start_ns": time.monotonic_ns(),
             "kernel": json.loads(lab.execute(node, "ip", "-j", "route", "show", prefix)),
-            "route": lab.show(node, "show bgp ipv4 unicast " + prefix),
-            "neighbors": lab.show(node, "show bgp neighbors"),
+            "route": absent or lab.show(node, "show bgp ipv4 unicast " + prefix),
+            "neighbors": absent or lab.show(node, "show bgp neighbors"),
             "bfd": lab.show(node, "show bfd peers"),
             "end_ns": time.monotonic_ns(),
         }
@@ -107,6 +109,11 @@ def verify_before(before, profile, helper):
         up = {p["peer"] for p in state["bfd"] if p["status"] == "up"}
         if up != (set(expected) if profile == "bfd" else set()):
             raise ValueError(f"{node} unexpected BFD peers")
+        for bfd in state["bfd"]:
+            for prefix in ("", "remote-"):
+                if [bfd[prefix + k] for k in ("receive-interval", "transmit-interval",
+                                              "detect-multiplier")] != [300, 300, 3]:
+                    raise ValueError(f"{node} unexpected BFD intervals")
 
 
 def inject(lab, commands):

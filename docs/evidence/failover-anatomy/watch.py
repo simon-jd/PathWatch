@@ -2,6 +2,8 @@
 import json
 import os
 import select
+import socket
+import struct
 import subprocess
 import sys
 import time
@@ -32,6 +34,46 @@ def stream(command):
                     break
         finally:
             proc.terminate()
+
+
+def tcp(target):
+    """Send serial numbers over one connection. Never redial or wait for the last echo."""
+    with socket.create_connection((target, 27211), timeout=3) as sock:
+        sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        next_send = time.monotonic_ns()
+        sent = received = 0
+        buf = b""
+        while True:
+            delay = max(0, (next_send - time.monotonic_ns()) / 1e9)
+            ready = select.select([sys.stdin, sock], [], [], delay)[0]
+            if sys.stdin in ready:
+                break
+            try:
+                if sock in ready:
+                    block = sock.recv(65536)
+                    now = time.monotonic_ns()
+                    if not block:
+                        emit(ns=now, closed="EOF")
+                        break
+                    buf += block
+                    while len(buf) >= 8:
+                        seq, = struct.unpack("!Q", buf[:8])
+                        if seq != received or seq >= sent:
+                            raise ValueError("bad TCP echo")
+                        emit(ns=now, received=seq)
+                        received += 1
+                        buf = buf[8:]
+                now = time.monotonic_ns()
+                if now >= next_send:
+                    sock.sendall(struct.pack("!Q", sent))
+                    emit(ns=now, sent=sent)
+                    sent += 1
+                    next_send += 100_000_000
+            except OSError as exc:
+                emit(ns=time.monotonic_ns(), closed=str(exc))
+                break
+    # A terminal socket error is an observation. Stay alive for the full trial.
+    select.select([sys.stdin], [], [])
 
 
 def show(command):
@@ -70,6 +112,12 @@ if __name__ == "__main__":
     kind, target = sys.argv[1:]
     if kind == "bgp":
         bgp(target)
+    elif kind == "load":
+        os.execv("/opt/load", ["load", "-target", f"https://{target}:27210",
+                              "-server-name", "lab.pathwatch.test", "-ca", "/run/oppw.crt",
+                              "-rps", "20", "-report-rps", "10"])
+    elif kind == "tcp":
+        tcp(target)
     elif kind == "route":
         stream(["ip", "-4", "-o", "monitor", "route"])
     elif kind == "fping":

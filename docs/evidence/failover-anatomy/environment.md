@@ -88,3 +88,42 @@ per peer with local preferences 200/100 and installed the primary route
 through `pw-wg0`. Client ping, TCP echo, querygen HTTPS GET and gRPC Report
 succeeded. No lab containers or networks remained after cleanup. No fault
 was injected and these checks supply no failover measurements.
+
+## CLI and matrix functional checks (2026-12-12 UTC)
+
+These checks ran on the same Linux 7.0.0-48-generic host and rebuilt
+routers. All four containers used development CPUs 24–31 (efficiency
+cores) and 128 CPU shares. No timings from these runs enter the matrix.
+
+[spelling.py](spelling.py) starts fresh routers for each version, applies
+the space form on home, resets the sessions and reads the running config
+and both live neighbor modes. It then repeats the check with the hyphenated
+control on the same router. Both forms returned success on both versions.
+
+| Version and CLI record | Running GR line after space form | Both home peers | After hyphenated control |
+| --- | --- | --- | --- |
+| [8.4.4](spelling/8.4.4.json) | none | `Helper*` | `Disable*` |
+| [10.7.1](spelling/10.7.1.json) | `bgp graceful-restart disable-eor` | `Helper*` | `Disable*` |
+
+The hyphenated command appeared in both running configurations. On
+10.7.1 the earlier `disable-eor` line also remained. The matrix starts
+from fresh configurations without the space command.
+
+Short injections exercised every fault using the matrix observers and
+reducer. All six traces had successful warmup and fping loss. Both
+versions also passed a separate BFD configuration check after the F3b
+restart with helper disabled.
+
+| Fault | Version | Profile | Helper | Functional check |
+| --- | --- | --- | --- | --- |
+| F1a | 8.4.4 | bfd | on | Both routes switched, Hard Reset send logged on cloud |
+| F1b | 10.7.1 | bfd | off | Both routes switched, notification send logged on home |
+| F2 | 8.4.4 | bfd | off | Both UDP rules counted drops and both routes switched |
+| F3a | 8.4.4 | tuned | on | Withdrawals observed, unavailable home bgpd recorded |
+| F3b | 10.7.1 | tuned | off | Withdrawals followed by primary restoration and TCP echo |
+| F4 | 10.7.1 | bfd | on | Primary retained, BGP counts unchanged, BFD up, GET and Report failures, probe alarm |
+
+Use `python3 matrix.py smoke FAULT --version VERSION --profile PROFILE
+--helper MODE --out DIRECTORY` with the table values and a fresh directory
+for each check. The CLI records and these functional checks carry no
+weight in the five repetitions per cell.
