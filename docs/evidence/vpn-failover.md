@@ -2,7 +2,7 @@
 
 日期：2026-10-23 America/Los_Angeles（2026-10-24 UTC）。执行时HEAD 34e8442；实际runtime源码5a7456c（GR幂等修复）及1e58b12（正确hyphen命令/模式门禁）、9d2b061（双向UDP故障）、d9bd132（恢复前判据）均已独立复审。完整正式run为 [run-b2ui6wy4](raw/task-03-azure/cloud-failover/run-b2ui6wy4/run.json)，状态passed；15个result与summary齐全。旧失败run未混入统计。
 
-实际两端为westus Azure NVA/workload与home-ubuntu隔离router/workload，FRR8.4.4、WireGuard-tools1.0.20210914；Azure/home kernel分别7.0.0-1017-azure和7.0.0-38-generic。Azure两VM均B2pts_v2/2vCPU/1GB/Arm64、30GB Standard_LRS；home容器内存合计384MiB。完整组件实读见[版本](raw/task-03-azure/actual-runtime-versions.json)。
+实际两端为westus Azure NVA/workload与本地实验主机上的隔离router/workload，FRR8.4.4、WireGuard-tools1.0.20210914；Azure/home kernel分别7.0.0-1017-azure和7.0.0-38-generic。Azure两VM均B2pts_v2/2vCPU/1GB/Arm64、30GB Standard_LRS；home容器内存合计384MiB。完整组件实读见[版本](raw/task-03-azure/actual-runtime-versions.json)。
 
 故障只在home隔离router namespace双向DROP发往/来自实际owned NVA的primary UDP51820，接口保持UP，alternate51821继续可用。每轮先确认双边2BGP Established、近期WG握手与primary内核路由，故障后实际切换双边pw-wg1。BFD组每轮before中实读两边各2session up、TX/RX300ms、multiplier3。GR在四个peer上真实Disable*，不是仅通过配置parser。
 
@@ -33,6 +33,8 @@
 主控独立核验了全部15轮原始包序列连续性、实际首个WG1路由时间、两站前后内核路由、时间差计算、所有丢包区间已恢复，以及capture cutoff严格早于restore开始；每轮至少3个terminal成功包且最后包距cutoff不超过500ms。见[独立核验](raw/task-03-azure/cloud-failover/run-b2ui6wy4/controller-validation.json)、[summary](raw/task-03-azure/cloud-failover/run-b2ui6wy4/summary.json)及同run各轮fping/routing/before/after/impair/restore/result原始文件。
 
 路由观察值从开始执行DROP前的单调时间到首次观察到alternate内核route；不是配置hold值。连续丢包值按fping样本接收的单调时间计算，原始Unix输出时间同时保留。fping采样100ms；路由poll间隔250ms外加Docker执行/调度耗时，管道接收和双边SSH快照也有开销。因此BFD数据只能支持此环境约1秒量级的恢复，不声称精确900ms或任意链路性能。每类仅5次；两条逻辑隧道共享同一NVA、home宿主和物理路径，不能推出地区HA。所有快速包均发往owned私网workload。
+
+2026-11-26 的两区域复测（westus 与 francecentral 各一台 FRR 路由器）见 [azure-two-region-2026-11-26-drill](azure-two-region-2026-11-26-drill/README.md)：每档 12 次切断，路由切换 p50 / max 为 826.914 / 962.837 ms（BFD 300 ms x 3）、332.078 / 366.592 ms（BFD 100 ms x 3）。两条隧道仍在同两台 VM 之间，共享网卡、宿主和 Azure 骨干网，同样不能推出 HA。
 
 结束后实际核验双边baseline60/180、四邻居Disable*与Established、kernel回primary、INPUT/OUTPUT均无项目故障规则，见[最终恢复](raw/task-03-azure/post-campaign-restoration.json)。正式run的绝对磁盘事务峰值NVA261036/client386241，所有非WG出口峰值约174.88MB/86.89MB，均低于每盘1M事务/每VM2GB预留的80%停止线；这些是包含boot/apt的保守工程上界，不是Azure账单。
 

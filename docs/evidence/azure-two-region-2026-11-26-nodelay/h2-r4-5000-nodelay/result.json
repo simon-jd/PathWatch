@@ -1,0 +1,90 @@
+{
+  "mode": "nodelay",
+  "proxy_env": {},
+  "rate": 5000,
+  "round": 4,
+  "duration_s": 120,
+  "warmup_s": 15,
+  "offered_requests": 600000,
+  "status": "measured",
+  "start_utc": "2026-11-26T08:19:48Z",
+  "proxy_environ_checked": [
+    "TOKIO_WORKER_THREADS=2"
+  ],
+  "warmup_wall_elapsed_s": 15.774256624979898,
+  "warmup_returncode": 0,
+  "wall_elapsed_s": 120.67345378478058,
+  "returncode": 0,
+  "proxy_pid_unchanged": true,
+  "backend_delta": {
+    "closed": 0,
+    "connections": 8,
+    "requests": 598485
+  },
+  "cpu_proc_seconds": 30.91,
+  "counts": {
+    "total": 597749,
+    "started": 598486,
+    "done": 597749,
+    "succeeded": 597749,
+    "failed": 0,
+    "errored": 0,
+    "timeout": 0
+  },
+  "latency": {
+    "p50_us_bounds": [
+      145920,
+      146047
+    ],
+    "p99_us_bounds": [
+      151296,
+      151423
+    ],
+    "p999_us_bounds": [
+      151808,
+      151935
+    ]
+  },
+  "h2_count_reconciliation": "matched",
+  "command": "h2load -t4 -c100 -m16 -D120 --rps=50.0 --connect-to=<vm-b>:18443 --connection-active-timeout=130 --connection-inactivity-timeout=10 --log-file=/tmp/pw-nodelay/h2-r4-5000-nodelay/requests.fifo https://bench.pathwatch.test:18443/",
+  "warmup_counts": {
+    "total": 72776,
+    "started": 73497,
+    "done": 72776,
+    "succeeded": 72776,
+    "failed": 0,
+    "errored": 0,
+    "timeout": 0
+  },
+  "cpu_us_per_completed": 51.71066785557149,
+  "configured_window_rps": 4981.241666666667,
+  "unfinished_at_end": 737,
+  "warmup": {
+    "configured_s": 15,
+    "wall_elapsed_s": 15.774256624979898,
+    "reported_elapsed_s": 15.01,
+    "returncode": 0,
+    "timer_threads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tolerance_s": 0.05
+  },
+  "measurement": {
+    "configured_s": 120,
+    "wall_elapsed_s": 120.67345378478058,
+    "reported_elapsed_s": 120.01,
+    "returncode": 0,
+    "timer_threads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tolerance_s": 0.05
+  },
+  "achieved_rps": 4980.826597783518,
+  "end_utc": "2026-11-26T08:22:32Z"
+}

@@ -2,6 +2,8 @@
 
 作用域是Azure A ↔ home，不是地理HA：两个逻辑WG隧道共享NVA/主机/物理路径，只用于控制面计时器与BFD对比。互联Azure10.10/16/home10.30/16，WG0=10.255.0.0/30、WG1=10.255.0.4/30；AzureASN65010/home64512。不同密钥/UDP51820、51821，home主动连Azure，25s keepalive。FRR exactprefix import/export+max-prefix1，拒绝默认/其它路由；primary localpref200、alternate100；WG Table=off不安装远端路由，FRR/zebra安装BGP route。Azureaggregate经10.10.1.1fabric转发，homeaggregate真实connected Docker network，不用黑洞来凑network语句。
 
+两区域变体（westus 与 francecentral 各一台 FRR VM）见 `lab/tworegion/` 和 [azure-two-region-2026-11-26-drill](../../evidence/azure-two-region-2026-11-26-drill/README.md)；那里的两条隧道同样共享 VM、网卡和 Azure 骨干网。
+
 以下仅controller审查精确本地范围后可执行。`home.sh`建本project标签的bridge10.30/16、router.2、workload.10；Docker自身维护这个bridge的局部路由/NAT，脚本不改宿主sysctl、默认路由或全局防火墙，也不接管已有Docker网络。NET_ADMIN只在新container namespace内，未用privileged/hostnetwork/hostPID/GPU；Ubuntu zebra实际启动请求CAP_SYS_ADMIN（缺失时privs_init cap_set_proc failed），frrinit保存frr-owned文件权限另需FOWNER，故这两cap只加router，client不加，保留Docker默认AppArmor/seccomp。实际最小权限失败记录由controller保存，不能声称此包不需SYS_ADMIN；router256MiB/client128MiB，总远低16GB。构建前后记image实际Size、checkout du和磁盘余量（6GB项目新增限额），不重复pull、不global prune。
 
 ```bash

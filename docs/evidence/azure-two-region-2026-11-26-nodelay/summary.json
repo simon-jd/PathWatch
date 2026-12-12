@@ -1,0 +1,218 @@
+{
+  "cells": 20,
+  "measured": 20,
+  "complete": true,
+  "unplanned_cells": [],
+  "statuses": {
+    "1000/nagle/0": "measured",
+    "1000/nagle/1": "measured",
+    "1000/nagle/2": "measured",
+    "1000/nagle/3": "measured",
+    "1000/nagle/4": "measured",
+    "1000/nodelay/0": "measured",
+    "1000/nodelay/1": "measured",
+    "1000/nodelay/2": "measured",
+    "1000/nodelay/3": "measured",
+    "1000/nodelay/4": "measured",
+    "5000/nagle/0": "measured",
+    "5000/nagle/1": "measured",
+    "5000/nagle/2": "measured",
+    "5000/nagle/3": "measured",
+    "5000/nagle/4": "measured",
+    "5000/nodelay/0": "measured",
+    "5000/nodelay/1": "measured",
+    "5000/nodelay/2": "measured",
+    "5000/nodelay/3": "measured",
+    "5000/nodelay/4": "measured"
+  },
+  "analysis": {
+    "git_sha": "12d849221ea5d061e41a14a4b2de9901105e9a19",
+    "git_dirty_bench_lab": false,
+    "sha256": {
+      "bench/analyze.py": "5e09c0ac20575fdecefab06ee6eaf98b80ecfbdf87757d4a1eca74bc268723d0",
+      "bench/tworegion_nodelay.py": "3e684b059def63fc045accfad2b3a2060d41fa4a91c4c1db713617d08ada58a8"
+    }
+  },
+  "run_git_sha": "fe7b9137fc67af9412d5156c9d733253558788a7",
+  "run_measured_cells": 19,
+  "status_changed_since_run": {
+    "h2-r4-5000-nagle": {
+      "run": "duration_invalid",
+      "analysis": "measured"
+    }
+  },
+  "groups": [
+    {
+      "rate": 1000,
+      "mode": "nodelay",
+      "rounds_planned": 5,
+      "rounds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing_rounds": [],
+      "bad_rounds": {},
+      "complete": true,
+      "p50_ms_per_round": [
+        145.024,
+        143.744,
+        145.024,
+        145.536,
+        145.664
+      ],
+      "p50_ms_median": 145.024,
+      "p99_ms_per_round": [
+        151.168,
+        150.912,
+        151.168,
+        151.168,
+        151.168
+      ],
+      "p99_ms_median": 151.168,
+      "p999_ms_per_round": [
+        151.424,
+        151.04,
+        151.68,
+        151.296,
+        151.552
+      ],
+      "p999_ms_median": 151.424,
+      "cpu_us_per_completed_median": 58.94648829431438,
+      "achieved_rps_median": 996.5836180318306,
+      "configured_window_rps_median": 996.6666666666666,
+      "failed_errored_timeout": 0
+    },
+    {
+      "rate": 1000,
+      "mode": "nagle",
+      "rounds_planned": 5,
+      "rounds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing_rounds": [],
+      "bad_rounds": {},
+      "complete": true,
+      "p50_ms_per_round": [
+        245.12,
+        244.224,
+        245.248,
+        245.248,
+        245.632
+      ],
+      "p50_ms_median": 245.248,
+      "p99_ms_per_round": [
+        251.264,
+        251.008,
+        251.008,
+        251.392,
+        251.648
+      ],
+      "p99_ms_median": 251.264,
+      "p999_ms_per_round": [
+        252.032,
+        251.648,
+        251.904,
+        252.032,
+        252.416
+      ],
+      "p999_ms_median": 252.032,
+      "cpu_us_per_completed_median": 57.74058577405858,
+      "achieved_rps_median": 995.7503541371552,
+      "configured_window_rps_median": 995.8333333333334,
+      "failed_errored_timeout": 0
+    },
+    {
+      "rate": 5000,
+      "mode": "nodelay",
+      "rounds_planned": 5,
+      "rounds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing_rounds": [],
+      "bad_rounds": {},
+      "complete": true,
+      "p50_ms_per_round": [
+        144.256,
+        144.896,
+        146.304,
+        145.92,
+        145.92
+      ],
+      "p50_ms_median": 145.92,
+      "p99_ms_per_round": [
+        151.168,
+        150.912,
+        150.784,
+        151.296,
+        151.296
+      ],
+      "p99_ms_median": 151.168,
+      "p999_ms_per_round": [
+        151.424,
+        151.296,
+        152.064,
+        153.728,
+        151.808
+      ],
+      "p999_ms_median": 151.808,
+      "cpu_us_per_completed_median": 51.646514989535184,
+      "achieved_rps_median": 4980.993250562453,
+      "configured_window_rps_median": 4981.408333333334,
+      "failed_errored_timeout": 0
+    },
+    {
+      "rate": 5000,
+      "mode": "nagle",
+      "rounds_planned": 5,
+      "rounds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "missing_rounds": [],
+      "bad_rounds": {},
+      "complete": true,
+      "p50_ms_per_round": [
+        165.504,
+        164.864,
+        166.528,
+        165.76,
+        166.528
+      ],
+      "p50_ms_median": 165.76,
+      "p99_ms_per_round": [
+        189.312,
+        188.672,
+        189.952,
+        189.568,
+        190.592
+      ],
+      "p99_ms_median": 189.568,
+      "p999_ms_per_round": [
+        192.128,
+        201.344,
+        203.136,
+        191.616,
+        198.528
+      ],
+      "p999_ms_median": 198.528,
+      "cpu_us_per_completed_median": 51.765619196445,
+      "achieved_rps_median": 4980.3683026414465,
+      "configured_window_rps_median": 4980.783333333334,
+      "failed_errored_timeout": 0
+    }
+  ]
+}

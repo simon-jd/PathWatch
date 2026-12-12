@@ -53,6 +53,8 @@ VARIANTS = {
     "pathwatch-w1": ("pathwatch", {"TOKIO_WORKER_THREADS": "1"}, None),
     # Two current-thread runtimes (SO_REUSEPORT, one upstream pool each).
     "pathwatch-percore": ("pathwatch", {}, "bench/pathwatch-proxy-percore.toml"),
+    # Downstream TCP_NODELAY off (Nagle on), the pre-a7b255b behaviour; see listener.rs.
+    "pathwatch-nagle": ("pathwatch", {"PATHWATCH_DOWNSTREAM_NODELAY": "0"}, None),
 }
 
 

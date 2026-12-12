@@ -1,0 +1,438 @@
+{
+  "params": {
+    "out": "/tmp/pw-drill/pw-100x3-iptables",
+    "cuts": 12,
+    "mode": "iptables",
+    "hold": 8.0,
+    "settle": 10.0,
+    "steady_timeout": 180.0,
+    "probe_ms": 10.0,
+    "route_poll_ms": 20.0,
+    "bfd_poll_ms": 50.0,
+    "profile": "pw-100x3",
+    "src": "10.10.255.1",
+    "dst": "10.20.255.1",
+    "port": 9000,
+    "wg_port": 51820,
+    "peers": "10.255.0.2,10.255.0.6",
+    "frr_log": "/var/log/frr/pathwatch.log"
+  },
+  "primary_if": "pw-wg0",
+  "backup_if": "pw-wg1",
+  "hostname": "vm-pathwatch-2r-a",
+  "clock": "Timezone=Etc/UTC\nNTPSynchronized=yes\n",
+  "start": 1795677861.2098665,
+  "cuts": [
+    {
+      "i": 0,
+      "steady_wait_s": 10.40177869796753,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.365,
+        "prober_running_s": 10.368,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 1095000,
+          "10.255.0.6": 17008000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677861.5800958,
+          1795677871.0800958
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677871.6150649,
+      "t_cut_applied": 1795677871.616718,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795677879.61679,
+      "t_restore_applied": 1795677879.6218433
+    },
+    {
+      "i": 1,
+      "steady_wait_s": 15.05947208404541,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 12.396,
+        "prober_running_s": 33.433,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 14000,
+          "10.255.0.6": 17031000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677884.645066,
+          1795677894.145066
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677894.6813786,
+      "t_cut_applied": 1795677894.6833956,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795677902.6834633,
+      "t_restore_applied": 1795677902.6907995
+    },
+    {
+      "i": 2,
+      "steady_wait_s": 12.383281230926514,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.332,
+        "prober_running_s": 53.824,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 11000,
+          "10.255.0.6": 17051000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677905.0360801,
+          1795677914.5360801
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677915.0741234,
+      "t_cut_applied": 1795677915.076638,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795677923.0767014,
+      "t_restore_applied": 1795677923.0818205
+    },
+    {
+      "i": 3,
+      "steady_wait_s": 12.381415605545044,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.444,
+        "prober_running_s": 74.215,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 12000,
+          "10.255.0.6": 17072000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677925.4269853,
+          1795677934.9269853
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677935.4632769,
+      "t_cut_applied": 1795677935.4650424,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795677943.465107,
+      "t_restore_applied": 1795677943.4687648
+    },
+    {
+      "i": 4,
+      "steady_wait_s": 14.524529218673706,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.068,
+        "prober_running_s": 96.747,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 11000,
+          "10.255.0.6": 17094000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677947.9587429,
+          1795677957.4587429
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677957.9933295,
+      "t_cut_applied": 1795677957.9948802,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795677965.9949589,
+      "t_restore_applied": 1795677965.9989848
+    },
+    {
+      "i": 5,
+      "steady_wait_s": 12.398078441619873,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.293,
+        "prober_running_s": 117.15,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 12000,
+          "10.255.0.6": 17115000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677968.3621607,
+          1795677977.8621607
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677978.3971016,
+      "t_cut_applied": 1795677978.3986022,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795677986.398695,
+      "t_restore_applied": 1795677986.4027834
+    },
+    {
+      "i": 6,
+      "steady_wait_s": 12.890529870986938,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.444,
+        "prober_running_s": 138.046,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 12000,
+          "10.255.0.6": 17136000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795677989.2578583,
+          1795677998.7578583
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795677999.2933636,
+      "t_cut_applied": 1795677999.2949362,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795678007.2956235,
+      "t_restore_applied": 1795678007.3007834
+    },
+    {
+      "i": 7,
+      "steady_wait_s": 12.900660753250122,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.445,
+        "prober_running_s": 158.952,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 12000,
+          "10.255.0.6": 17157000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795678010.1636379,
+          1795678019.6636379
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795678020.2014816,
+      "t_cut_applied": 1795678020.2030697,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795678028.203139,
+      "t_restore_applied": 1795678028.2067606
+    },
+    {
+      "i": 8,
+      "steady_wait_s": 13.476243019104004,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.404,
+        "prober_running_s": 180.434,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 12000,
+          "10.255.0.6": 17178000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795678031.6457329,
+          1795678041.1457329
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795678041.6830394,
+      "t_cut_applied": 1795678041.684758,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795678049.684823,
+      "t_restore_applied": 1795678049.690828
+    },
+    {
+      "i": 9,
+      "steady_wait_s": 12.41060209274292,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.269,
+        "prober_running_s": 200.85,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 11000,
+          "10.255.0.6": 17198000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795678052.062126,
+          1795678061.562126
+        ],
+        "probe_window_n": 949,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795678062.101473,
+      "t_cut_applied": 1795678062.1036625,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795678070.1037142,
+      "t_restore_applied": 1795678070.1108434
+    },
+    {
+      "i": 10,
+      "steady_wait_s": 12.432857990264893,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.509,
+        "prober_running_s": 221.293,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 12000,
+          "10.255.0.6": 17219000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795678072.5044584,
+          1795678082.0044584
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795678082.543743,
+      "t_cut_applied": 1795678082.5456197,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795678090.5456924,
+      "t_restore_applied": 1795678090.552769
+    },
+    {
+      "i": 11,
+      "steady_wait_s": 12.39102816581726,
+      "steady_before": {
+        "route_dev": "pw-wg0",
+        "primary_since_s": 10.43,
+        "prober_running_s": 241.694,
+        "bgp": {
+          "10.255.0.2": "Established",
+          "10.255.0.6": "Established"
+        },
+        "bgp_uptime_ms": {
+          "10.255.0.2": 11000,
+          "10.255.0.6": 17239000
+        },
+        "bfd": {
+          "10.255.0.2": "up",
+          "10.255.0.6": "up"
+        },
+        "probe_window": [
+          1795678092.905942,
+          1795678102.405942
+        ],
+        "probe_window_n": 950,
+        "probe_loss_free": true
+      },
+      "t_cut_start": 1795678102.9438367,
+      "t_cut_applied": 1795678102.9472258,
+      "route_dev_end_of_hold": "pw-wg1",
+      "t_restore_start": 1795678110.94727,
+      "t_restore_applied": 1795678110.9517806
+    }
+  ],
+  "steady_after_last": {
+    "wait_s": 12.935237646102905,
+    "checks": {
+      "route_dev": "pw-wg0",
+      "primary_since_s": 10.481,
+      "prober_running_s": 262.639,
+      "bgp": {
+        "10.255.0.2": "Established",
+        "10.255.0.6": "Established"
+      },
+      "bgp_uptime_ms": {
+        "10.255.0.2": 12000,
+        "10.255.0.6": 17260000
+      },
+      "bfd": {
+        "10.255.0.2": "up",
+        "10.255.0.6": "up"
+      },
+      "probe_window": [
+        1795678113.8513021,
+        1795678123.3513021
+      ],
+      "probe_window_n": 950,
+      "probe_loss_free": true
+    }
+  },
+  "end": 1795678124.8884838
+}

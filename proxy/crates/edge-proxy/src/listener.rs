@@ -57,6 +57,21 @@ pub fn bind_shared(addr: SocketAddr) -> std::io::Result<TcpListener> {
     socket.listen(1024)
 }
 
+/// Benchmark-only switch for the Nagle A/B (bench/tworegion_nodelay.py).
+/// `PATHWATCH_DOWNSTREAM_NODELAY=0` leaves accepted sockets with Nagle on; unset or any
+/// other value keeps the production behaviour (TCP_NODELAY on). Read once per process.
+pub(crate) fn downstream_nodelay() -> bool {
+    static VALUE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *VALUE.get_or_init(|| {
+        let value = std::env::var("PATHWATCH_DOWNSTREAM_NODELAY").ok();
+        nodelay_from_env(value.as_deref())
+    })
+}
+
+fn nodelay_from_env(value: Option<&str>) -> bool {
+    value.map(str::trim) != Some("0")
+}
+
 pub async fn run(
     listener: TcpListener,
     state: Arc<crate::reload::State>,
@@ -74,7 +89,9 @@ pub async fn run(
                 let (socket, _) = match accepted {Ok(value)=>value,Err(error)=>break Err(error.into())};
                 // Without this, Nagle holds a second H2 response behind the client's delayed ACK.
                 // A failure means the peer is already gone; the connection then fails on its own.
-                let _ = socket.set_nodelay(true);
+                if downstream_nodelay() {
+                    let _ = socket.set_nodelay(true);
+                }
                 let generation=state.current.read().unwrap().clone();
                 let tls=generation.tls[index].clone();
                 let request_timeout=Duration::from_millis(generation.router.cfg.pool.request_timeout_ms);
@@ -179,6 +196,15 @@ mod tests {
     use bytes::Bytes;
     use http_body_util::Empty;
     use tokio::io::AsyncReadExt;
+    #[test]
+    fn downstream_nodelay_defaults_on_and_only_zero_disables() {
+        assert!(nodelay_from_env(None));
+        assert!(nodelay_from_env(Some("1")));
+        assert!(nodelay_from_env(Some("")));
+        assert!(nodelay_from_env(Some("off")));
+        assert!(!nodelay_from_env(Some("0")));
+        assert!(!nodelay_from_env(Some(" 0\n")));
+    }
     #[tokio::test(start_paused = true)]
     async fn h1_and_h2_drain_deadline_is_thirty_seconds() {
         for h2 in [false, true] {

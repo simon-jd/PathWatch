@@ -1,0 +1,65 @@
+{
+  "git_sha": "d840ec3ce54b24ac3d9d39520acbdf58dbb96cd6",
+  "git_dirty_files_lab_bench_proxy_infra": 0,
+  "sites": {
+    "a": {
+      "location": "westus",
+      "vm_size": "Standard_D2pls_v5",
+      "vm_name": "vm-pathwatch-2r-a"
+    },
+    "b": {
+      "location": "francecentral",
+      "vm_size": "Standard_D2als_v7",
+      "vm_name": "vm-pathwatch-2r-b"
+    }
+  },
+  "versions": {
+    "a": {
+      "frr": "FRRouting 8.4.4 (vm-pathwatch-2r-a) on Linux(7.0.0-1020-azure).",
+      "wireguard_tools": "wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/",
+      "kernel": "7.0.0-1020-azure",
+      "arch": "aarch64",
+      "h2load": "h2load nghttp2/1.59.0",
+      "python": "Python 3.12.3",
+      "iproute2": "ip utility, iproute2-6.1.0, libbpf 1.3.0",
+      "os": "Ubuntu 24.04.5 LTS"
+    },
+    "b": {
+      "frr": "FRRouting 8.4.4 (vm-pathwatch-2r-b) on Linux(7.0.0-1020-azure).",
+      "wireguard_tools": "wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/",
+      "kernel": "7.0.0-1020-azure",
+      "arch": "x86_64",
+      "h2load": "h2load nghttp2/1.59.0",
+      "python": "Python 3.12.3",
+      "iproute2": "ip utility, iproute2-6.1.0, libbpf 1.3.0",
+      "os": "Ubuntu 24.04.5 LTS"
+    }
+  },
+  "parameters": {
+    "cuts": 12,
+    "profiles": "pw-300x3 pw-100x3",
+    "modes": "iptables",
+    "hold_s": 8,
+    "settle_s": 10,
+    "probe_ms": 10,
+    "bfd_poll_ms": 50,
+    "route_poll_ms": 20,
+    "bgp_timers": "60/180",
+    "bfd_profiles": {
+      "pw-300x3": "300ms x3",
+      "pw-100x3": "100ms x3"
+    },
+    "clock": "all events on site a",
+    "remote_sha256": {
+      "a": {
+        "lab/tworegion/vm_setup.sh": "381e3591b7ff30889b3a1eb52755383aa4415fc0799a026754ae450dba99dc36",
+        "lab/tworegion/drill_agent.py": "75db86be0e1c06df140200bd49f068cd0900e89063cf2728eb346217e4136d4e"
+      },
+      "b": {
+        "lab/tworegion/vm_setup.sh": "381e3591b7ff30889b3a1eb52755383aa4415fc0799a026754ae450dba99dc36",
+        "lab/tworegion/drill_agent.py": "75db86be0e1c06df140200bd49f068cd0900e89063cf2728eb346217e4136d4e"
+      }
+    }
+  },
+  "written_utc": "2026-11-26T07:29:17Z"
+}

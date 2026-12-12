@@ -143,7 +143,13 @@ def duration_evidence(protocol, text, configured, wall_elapsed, returncode):
             if match
             else None
         )
-        timer_threads = sorted(
+        # h2load's duration timer callback prints "Main benchmark duration is over for
+        # thread #N. Stopping all clients." and then "Stopped all clients for thread #N".
+        # Threads write to stdout concurrently, so one line can be split by another
+        # thread's (seen 2026-11-26 in the two-region A/B). A thread counts if either
+        # line is intact, and only while every counted thread has its own
+        # "duration is over" prefix in the text.
+        over = set(
             map(
                 int,
                 re.findall(
@@ -151,6 +157,11 @@ def duration_evidence(protocol, text, configured, wall_elapsed, returncode):
                 ),
             )
         )
+        stopped = set(
+            map(int, re.findall(r"^Stopped all clients for thread #(\d+)$", text, re.M))
+        )
+        prefixes = text.count("Main benchmark duration is over for thread #")
+        timer_threads = sorted(over | stopped if prefixes >= len(over | stopped) else over)
     return {
         "configured_s": configured,
         "wall_elapsed_s": wall_elapsed,

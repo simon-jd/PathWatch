@@ -1,0 +1,11 @@
+# bench/pathwatch-proxy.toml for the two-region TCP_NODELAY A/B (bench/tworegion_nodelay.py):
+# identical routes, cluster, circuit and pool; only the listener binds the VM's NIC (h2load
+# runs on the other region's VM) and the paths point at /opt/pathwatch/bench on site b.
+listeners = [{addr="0.0.0.0:18443", tls={certs=[{sni="bench.pathwatch.test",cert="/opt/pathwatch/bench/cert.pem",key="/opt/pathwatch/bench/key.pem"}]}}]
+routes = [{host="bench.pathwatch.test",path_prefix="/",cluster="echo"}]
+clusters = [{name="echo",endpoints=["http://127.0.0.1:19090"],lb="least_request",circuit={max_requests=1024,max_pending=1024,request_timeout_ms=10000}}]
+management = {addr="127.0.0.1:19092"}
+[pool]
+max_connections = 512
+request_timeout_ms = 10000
+drain_timeout_ms = 5000

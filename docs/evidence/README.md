@@ -1,7 +1,8 @@
 # Evidence
 
 This directory holds the measured results that the [top-level README](../../README.md) cites:
-one write-up per experiment (in Chinese) and the raw outputs under `raw/` and the
+one write-up per experiment (in Chinese; the two-region runs of 2026-11-26 have an English
+README.md in their own directory) and the raw outputs under `raw/` and the
 `task-*` directories. This page is the English summary. Numbers below were re-read
 from the raw files, not copied from the write-ups.
 
@@ -43,11 +44,36 @@ Five trials per profile; medians, rounded up to the millisecond:
 | BGP 60/180 + BFD 300 ms x 3 | 1.201 | 0.839 |
 
 Limits: both tunnels share one NVA, one host and one physical path, so this measures
-failure detection, not high availability. Five trials per profile. The first campaign
+failure detection, not high availability (a later drill with a router in each of two Azure
+regions is [below](#bgpbfd-failover-between-two-azure-regions-two-vms)). Five trials per profile. The first campaign
 failed (no route switch within 230 s; kept as `run-ppi84rri`): a one-way drop let the two
 sides expire their hold timers at different times, and `no bgp graceful-restart` in FRR
 8.4.4 leaves GR helper mode on. The passing run drops both directions and uses
 `bgp graceful-restart-disable`.
+
+## BGP/BFD failover between two Azure regions (two VMs)
+
+[azure-two-region-2026-11-26-drill/README.md](azure-two-region-2026-11-26-drill/README.md),
+raw and generated summary in the same directory.
+
+Two VMs, westus (Standard_D2pls_v5) and francecentral (Standard_D2als_v7), each running FRR
+8.4.4, are joined by two WireGuard tunnels with one eBGP session each (BGP 60/180 s, so
+detection comes from BFD). A cut drops the primary tunnel's UDP 51820 on site a with
+iptables, in both directions; 12 cuts per BFD profile, all events timed on site a's clock.
+p50 / max in ms (n = 12, nearest rank, so p95 = max):
+
+| BFD profile | BFD detection | Route switch | Outage, 10 ms UDP probe |
+|---|---|---|---|
+| 300 ms x 3 | 756.013 / 892.178 | 826.914 / 962.837 | 998.076 / 1128.242 |
+| 100 ms x 3 | 261.004 / 295.975 | 332.078 / 366.592 | 497.453 / 518.253 |
+
+Limits: two routers in two regions, but both tunnels run between the same two VMs and share
+NIC, host and Azure backbone (separate public IPs and UDP ports only), so this is not high
+availability either. One cut mode (iptables drop). The outage comes from the drill agent's
+own UDP round-trip probe, not from the PathWatch probe. The route switch trails BFD
+detection by an almost constant 70.536-71.253 ms; an FRR processing delay is likely but was
+not tested. The operator unblocked the run twice by hand after a helper process outlived the
+drill agent (fixed afterwards in fe7b913); the README lists this and the other deviations.
 
 ## CUSUM threshold (simulation, one machine)
 
@@ -191,7 +217,8 @@ so with several streams in flight Nagle's algorithm held responses until the cli
 delayed ACK. After the fix, PathWatch H2 p50 went from 1.867 / 5.040 / 10.168 / 10.376 ms
 to 0.530 / 0.480 / 0.342 / 0.658 ms at 1k / 5k / 10k / 20k
 ([h2-nodelay-20261027-b-summary.md](raw/task13/h2-nodelay-20261027-b-summary.md)).
-The two runs were on different days under different background load.
+The two runs were on different days under different background load. A cross-region
+A/B on two Azure VMs is [below](#tcp_nodelay-ab-across-two-azure-regions-two-vms).
 
 A later 30-second diagnostic ([diag-20261028-h2-workers-2-summary.md](raw/task13/diag-20261028-h2-workers-2-summary.md))
 ran the same binary with 1 instead of 2 tokio workers: H2 p50 at 1k went from 0.455 to
@@ -211,6 +238,32 @@ algorithms. Background load from other projects (median 1-minute load average 5.
 the H2 measurement windows, 7.03 and 7.92 during the two H1 parts, on 32 CPUs) means results are comparable only
 within one run. Re-running `bench/analyze.py` on the retained raw cells reproduces the
 summary files exactly.
+
+## TCP_NODELAY A/B across two Azure regions (two VMs)
+
+[azure-two-region-2026-11-26-nodelay/README.md](azure-two-region-2026-11-26-nodelay/README.md),
+raw and generated summary in the same directory.
+
+The H2 part of the proxy bench across a real inter-region round trip: h2load
+(`-t4 -c100 -m16`, nghttp2 1.59.0) on a westus VM, the PathWatch proxy and the echo backend
+on a francecentral VM (underlay ping average 147.843 ms). One variable:
+`PATHWATCH_DOWNSTREAM_NODELAY=0` (Nagle, the behaviour before the fix) or unset. 5 rounds x
+120 s per rate and mode, interleaved; medians over the rounds in ms; 0 failed, errored or
+timed-out requests in every cell:
+
+| RPS | Mode | p50 | p99 | p99.9 |
+|---:|---|---:|---:|---:|
+| 1000 | nodelay | 145.024 | 151.168 | 151.424 |
+| 1000 | nagle | 245.248 | 251.264 | 252.032 |
+| 5000 | nodelay | 145.920 | 151.168 | 151.808 |
+| 5000 | nagle | 165.760 | 189.568 | 198.528 |
+
+Limits: 1k and 5k rps only (h2load's 1,600 streams in flight cap the rate at about 10k rps at
+this RTT); Ubuntu's h2load instead of the pinned build; aarch64 generator and x86_64 proxy,
+no CPU pinning, so CPU per request is not comparable with the workstation numbers. The Nagle
+penalty here (about +100 ms p50 at 1k, +20 ms at 5k) is observed, not explained, and is not
+the same effect as the 10 ms loopback plateau. One cell's status was re-derived offline
+after an h2load output-parsing fix (914a05f); the README explains it.
 
 ## Canary rollback with Argo Rollouts (kind, one machine)
 

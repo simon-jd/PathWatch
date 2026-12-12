@@ -26,6 +26,7 @@ and BGP incident detection.
 
   Azure (Terraform)  westus VNet ── NVA (FRR) ══ 2 WireGuard tunnels, eBGP (+BFD) ══ on-prem router
                      francecentral VNet          Private DNS, Traffic Manager (partial)
+                     two-region lab: westus VM (FRR) ══ 2 WireGuard tunnels, eBGP + BFD ══ francecentral VM (FRR)
   Kubernetes         Helm charts, Argo CD app-of-apps, Argo Rollouts canary with a
                      Prometheus error-rate analysis (run on kind)
 ```
@@ -40,10 +41,12 @@ gives the setup, method and limits of each. "One machine" is a single Linux work
 |---|---|---|---|
 | Azure regional networks | Azure, westus and francecentral | Terratest created, checked and destroyed 14 network resources per region; PASS in 134.19 s and 153.27 s | [Azure networks](docs/evidence/README.md#azure-regional-networks-azure-two-regions) |
 | BGP failover over WireGuard | Azure westus NVA ↔ on-prem router container, one physical path | Median time to switch to the backup route, 5 trials each: 172.456 s (BGP 60/180 s), 8.535 s (3/9 s), 1.201 s (BFD 300 ms x 3) | [failover](docs/evidence/README.md#wireguard--frr-failover-azure-westus-to-an-on-prem-router) |
+| BGP/BFD failover, two Azure regions | Azure, one FRR router on a VM in westus and one in francecentral; both WireGuard paths between the same two VMs | Route switch after a silent drop of the primary tunnel, 12 cuts per profile, p50 / max: 826.914 / 962.837 ms (BFD 300 ms x 3), 332.078 / 366.592 ms (BFD 100 ms x 3); outage seen by a 10 ms UDP probe, p50 998.076 ms (300 ms x 3) and 497.453 ms (100 ms x 3) | [two-region drill](docs/evidence/azure-two-region-2026-11-26-drill/README.md) |
 | CUSUM threshold | Simulation, one machine | H = 12 chosen by a rule fixed in advance: P(no false alarm in 10,000 windows) = 0.9875 with a known baseline, 0.7455 with a 20-window baseline; a 6σ step is caught in 2.76 windows on average | [CUSUM](docs/evidence/README.md#cusum-threshold-simulation-one-machine) |
 | Path-change detection | Docker lab, one machine | Real route change: alarm in the first 5-minute window (TCP p95 20.633 ms vs 0.358 ms baseline) with `path_changed=true` at TTL 2; no alarm in the 21 windows before | [replay](docs/evidence/README.md#path-change-detection-replay-docker-lab-one-machine) |
 | Ingest outage | One machine, one probe | 1,200.4 s outage: both burn-rate pages fired; 70 results in 11 batches backfilled, 0 duplicates, 0 spool drops | [outage](docs/evidence/README.md#ingest-outage-and-backfill-one-machine) |
 | H2 latency fix (`TCP_NODELAY`) | One machine | PathWatch H2 p50 at 10k rps: 10.168 ms → 0.342 ms (runs on different days) | [proxy bench](docs/evidence/README.md#edge-proxy-vs-envoy-and-nginx-one-machine) |
+| H2 `TCP_NODELAY` A/B, two Azure regions | Azure, h2load in westus, proxy in francecentral (~148 ms ping), 5 rounds x 120 s per cell, interleaved | p50 with / without `TCP_NODELAY`: 145.024 / 245.248 ms at 1k rps, 145.920 / 165.760 ms at 5k rps; 0 errors in all 20 cells | [two-region A/B](docs/evidence/azure-two-region-2026-11-26-nodelay/README.md) |
 | Proxy vs Envoy and NGINX, same run | One machine, one backend, 5 rounds x 120 s per cell | p50 at 10k rps, PathWatch / Envoy / NGINX: H2 0.318 / 0.861 / 0.108 ms, H1 1.070 / 1.750 / 0.980 ms. CPU per request at H1 10k: 40.22 / 80.04 / 32.82 µs | [proxy bench](docs/evidence/README.md#edge-proxy-vs-envoy-and-nginx-one-machine) |
 | Canary rollback | kind (single node), one machine | Build returning HTTP 500 rolled back 22.1-22.9 s after the commit (3 runs); clients saw non-200 responses for about 22 s, 15.81-18.28% of the requests in each drill window; good build promoted at 75.4 s | [canary](docs/evidence/README.md#canary-rollback-with-argo-rollouts-kind-one-machine) |
 | Report RPCs on pod deletion | kind (single node), one machine, 5 deletions each | Deleting the frontend pod that holds the client's long-lived HTTP/2 connection failed 160-161 of 212-214 Reports over 81 s each time; after the edge-proxy drain fix (GOAWAY from the preStop hook), 0 of 50-54 | [canary](docs/evidence/README.md#canary-rollback-with-argo-rollouts-kind-one-machine) |
@@ -125,7 +128,10 @@ Not started: upgrade under load, region failover with Traffic Manager, drift det
 Limitations of the results above:
 
 - The two WireGuard tunnels share one NVA, one host and one physical path; the failover
-  drill measures failure detection, not high availability.
+  drill measures failure detection, not high availability. The 2026-11-26 two-region drill
+  has a router in each of two Azure regions, but its two tunnels also run between the same
+  two VMs, NICs and backbone (separate public IPs and UDP ports only), it cuts the path only
+  with an iptables drop, and its outage figure comes from a UDP probe in the drill agent.
 - The path-change lab has three hops on Docker networks and a large latency step. Since
   2026-11-01 a detector latches after an alarm (one alarm per lasting shift); this rule is
   measured in simulation and on resampled lab windows, not yet in a new live run.
@@ -133,6 +139,11 @@ Limitations of the results above:
   0.108 ms at 10k rps) and the cause is not located. One tokio worker instead of two cut
   the 1k p50 from 0.455 to 0.216 ms but raised p99; an optional one-runtime-per-core mode
   was benchmarked and was not better (worse p50 and p99 at 20k rps).
+- The two-region `TCP_NODELAY` A/B ran at 1k and 5k rps only (h2load's 1,600 streams in
+  flight cap the rate at about 10k rps at a ~150 ms round trip), with Ubuntu's h2load 1.59 and
+  an aarch64 generator against an x86_64 proxy. Its Nagle penalty (about +100 ms p50 at 1k,
+  +20 ms at 5k) is observed, not explained, and is not the same effect as the 10 ms loopback
+  plateau.
 - Benchmarks and labs ran next to other workloads; compare numbers only within one run.
 - 1 of 9 runs of the ClickHouse integration suite failed after a container restart
   (ClickHouse stopped answering HTTP); the cause was not found, and the other 8 runs passed.

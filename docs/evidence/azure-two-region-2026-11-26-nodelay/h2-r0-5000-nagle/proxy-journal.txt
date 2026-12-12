@@ -1,0 +1,16 @@
+2026-11-26T07:30:33.236938+00:00 vm-pathwatch-2r-b systemd[1]: Started pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.
+2026-11-26T07:33:14.684974+00:00 vm-pathwatch-2r-b systemd[1]: Stopping pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml...
+2026-11-26T07:33:14.687174+00:00 vm-pathwatch-2r-b systemd[1]: pw-proxy.service: Deactivated successfully.
+2026-11-26T07:33:14.687343+00:00 vm-pathwatch-2r-b systemd[1]: Stopped pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.
+2026-11-26T07:33:14.687522+00:00 vm-pathwatch-2r-b systemd[1]: pw-proxy.service: Consumed 7.963s CPU time, 8.2M memory peak, 0B memory swap peak.
+2026-11-26T07:33:16.810016+00:00 vm-pathwatch-2r-b systemd[1]: Started pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.
+2026-11-26T07:35:58.907680+00:00 vm-pathwatch-2r-b systemd[1]: Stopping pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml...
+2026-11-26T07:35:58.911907+00:00 vm-pathwatch-2r-b systemd[1]: pw-proxy.service: Deactivated successfully.
+2026-11-26T07:35:58.912086+00:00 vm-pathwatch-2r-b systemd[1]: Stopped pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.
+2026-11-26T07:35:58.912493+00:00 vm-pathwatch-2r-b systemd[1]: pw-proxy.service: Consumed 7.749s CPU time, 9.3M memory peak, 0B memory swap peak.
+2026-11-26T07:36:01.121940+00:00 vm-pathwatch-2r-b systemd[1]: Started pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.
+2026-11-26T07:38:42.920658+00:00 vm-pathwatch-2r-b systemd[1]: Stopping pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml...
+2026-11-26T07:38:42.925987+00:00 vm-pathwatch-2r-b systemd[1]: pw-proxy.service: Deactivated successfully.
+2026-11-26T07:38:42.926163+00:00 vm-pathwatch-2r-b systemd[1]: Stopped pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.
+2026-11-26T07:38:42.926583+00:00 vm-pathwatch-2r-b systemd[1]: pw-proxy.service: Consumed 34.224s CPU time, 11.3M memory peak, 0B memory swap peak.
+2026-11-26T07:38:45.125932+00:00 vm-pathwatch-2r-b systemd[1]: Started pw-proxy.service - /opt/pathwatch/bin/edge-proxy /opt/pathwatch/bench/tworegion-proxy.toml.

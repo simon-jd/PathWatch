@@ -1,0 +1,52 @@
+-t: warning: the number of threads is greater than hardware cores.
+starting benchmark...
+spawning thread #0: 25 total client(s). Timing-based test with 0s of warm-up time and 120s of main duration for measurements.
+spawning thread #1: 25 total client(s). Timing-based test with 0s of warm-up time and 120s of main duration for measurements.
+spawning thread #2: 25 total client(s). Timing-based test with 0s of warm-up time and 120s of main duration for measurements.
+spawning thread #3: 25 total client(s). Timing-based test with 0s of warm-up time and 120s of main duration for measurements.
+Warm-up started for thread #3.
+Warm-up started for thread #2.
+Warm-up phase is over for thread #3.
+Main benchmark duration is started for thread #3.
+Warm-up phase is over for thread #2.
+Main benchmark duration is started for thread #2.
+Warm-up started for thread #0.
+Warm-up started for thread #1.
+progress: 8% of clients started
+progress: 16% of clients started
+progress: 24% of clients started
+progress: 32% of clients started
+progress: 40% of clients started
+progress: 48% of clients started
+progress: 56% of clients started
+progress: 64% of clients started
+progress: 72% of clients started
+progress: 80% of clients started
+progress: 88% of clients started
+progress: 96% of clients started
+Warm-up phase is over for thread #0.
+Main benchmark duration is started for thread #0.
+Warm-up phase is over for thread #1.
+Main benchmark duration is started for thread #1.
+TLS Protocol: TLSv1.3
+Cipher: TLS_AES_128_GCM_SHA256
+Server Temp Key: X25519 253 bits
+Application protocol: h2
+Main benchmark duration is over for thread #3. Stopping all clients.
+Stopped all clients for thread #3
+Main benchmark duration is over for thread #2. Stopping all clients.
+Stopped all clients for thread #2
+Main benchmark duration is over for thread #0. Stopping all clients.
+Stopped all clients for thread #0
+Main benchmark duration is over for thread #1. Stopping all clients.
+Stopped all clients for thread #1
+
+finished in 120.01s, 4981.41 req/s, 4.99MB/s
+requests: 597769 total, 598507 started, 597769 done, 597769 succeeded, 0 failed, 0 errored, 0 timeout
+status codes: 597769 2xx, 0 3xx, 0 4xx, 0 5xx
+traffic: 599.16MB (628264719) total, 5.13MB (5383921) headers (space savings 90.71%), 583.76MB (612115456) data
+                     min         max         mean         sd        +/- sd
+time for request:   139.60ms    342.74ms    146.19ms      3.09ms    72.95%
+time for connect:   282.25ms    340.24ms    310.87ms     16.17ms    58.00%
+time to 1st byte:   422.25ms    490.64ms    463.76ms     16.89ms    64.00%
+req/s           :      49.80       49.82       49.81        0.01    69.00%

@@ -1,0 +1,93 @@
+{
+  "mode": "nagle",
+  "proxy_env": {
+    "PATHWATCH_DOWNSTREAM_NODELAY": "0"
+  },
+  "rate": 5000,
+  "round": 3,
+  "duration_s": 120,
+  "warmup_s": 15,
+  "offered_requests": 600000,
+  "status": "measured",
+  "start_utc": "2026-11-26T08:08:52Z",
+  "proxy_environ_checked": [
+    "PATHWATCH_DOWNSTREAM_NODELAY=0",
+    "TOKIO_WORKER_THREADS=2"
+  ],
+  "warmup_wall_elapsed_s": 15.72115469793789,
+  "warmup_returncode": 0,
+  "wall_elapsed_s": 120.61884884908795,
+  "returncode": 0,
+  "proxy_pid_unchanged": true,
+  "backend_delta": {
+    "closed": 0,
+    "connections": 0,
+    "requests": 598530
+  },
+  "cpu_proc_seconds": 31.01,
+  "counts": {
+    "total": 597695,
+    "started": 598531,
+    "done": 597695,
+    "succeeded": 597695,
+    "failed": 0,
+    "errored": 0,
+    "timeout": 0
+  },
+  "latency": {
+    "p50_us_bounds": [
+      165760,
+      165887
+    ],
+    "p99_us_bounds": [
+      189568,
+      189695
+    ],
+    "p999_us_bounds": [
+      191616,
+      191743
+    ]
+  },
+  "h2_count_reconciliation": "matched",
+  "command": "h2load -t4 -c100 -m16 -D120 --rps=50.0 --connect-to=<vm-b>:18443 --connection-active-timeout=130 --connection-inactivity-timeout=10 --log-file=/tmp/pw-nodelay/h2-r3-5000-nagle/requests.fifo https://bench.pathwatch.test:18443/",
+  "warmup_counts": {
+    "total": 72696,
+    "started": 73526,
+    "done": 72696,
+    "succeeded": 72696,
+    "failed": 0,
+    "errored": 0,
+    "timeout": 0
+  },
+  "cpu_us_per_completed": 51.882649177255956,
+  "configured_window_rps": 4980.791666666667,
+  "unfinished_at_end": 836,
+  "warmup": {
+    "configured_s": 15,
+    "wall_elapsed_s": 15.72115469793789,
+    "reported_elapsed_s": 15.01,
+    "returncode": 0,
+    "timer_threads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tolerance_s": 0.05
+  },
+  "measurement": {
+    "configured_s": 120,
+    "wall_elapsed_s": 120.61884884908795,
+    "reported_elapsed_s": 120.01,
+    "returncode": 0,
+    "timer_threads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tolerance_s": 0.05
+  },
+  "achieved_rps": 4980.376635280393,
+  "end_utc": "2026-11-26T08:11:37Z"
+}

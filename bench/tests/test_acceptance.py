@@ -173,3 +173,36 @@ class AcceptanceTests(unittest.TestCase):
         h2["timer_threads"].pop()
         with self.assertRaisesRegex(ValueError, "timer completion"):
             validate_duration("h2", h2, 120, "measurement")
+
+    def test_h2_completion_survives_interleaved_thread_output(self):
+        from analyze import duration_evidence, validate_duration
+
+        # h2load 1.59 output from the 2026-11-26 two-region A/B (cell h2-r4-5000-nagle):
+        # thread #0's line was split by thread #2's.
+        text = (
+            "Main benchmark duration is over for thread #1. Stopping all clients.\n"
+            "Stopped all clients for thread #1\n"
+            "Main benchmark duration is over for thread #3. Stopping all clients.\n"
+            "Stopped all clients for thread #3\n"
+            "Main benchmark duration is over for thread #Main benchmark duration is over "
+            "for thread #2. Stopping all clients.0\n"
+            ". Stopping all clients.\n"
+            "Stopped all clients for thread #2\n"
+            "Stopped all clients for thread #0\n"
+            "\nfinished in 120.01s, 4980.71 req/s, 4.99MB/s\n"
+        )
+        h2 = duration_evidence("h2", text, 120, 120.68, 0)
+        self.assertEqual(h2["timer_threads"], [0, 1, 2, 3])
+        validate_duration("h2", h2, 120, "measurement")
+        # a thread whose timer never fired has neither line
+        missing = text.replace("Stopped all clients for thread #0\n", "").replace(
+            "Main benchmark duration is over for thread #Main", "Main"
+        )
+        h2 = duration_evidence("h2", missing, 120, 120.68, 0)
+        self.assertEqual(h2["timer_threads"], [1, 2, 3])
+        with self.assertRaisesRegex(ValueError, "timer completion"):
+            validate_duration("h2", h2, 120, "measurement")
+        # a stray stop line without a matching "duration is over" prefix is not enough
+        stray = "".join(f"Main benchmark duration is over for thread #{i}.\n" for i in range(3))
+        stray += "Stopped all clients for thread #3\nfinished in 120.00s, 1 req/s\n"
+        self.assertEqual(duration_evidence("h2", stray, 120, 120.2, 0)["timer_threads"], [0, 1, 2])

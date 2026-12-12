@@ -1,0 +1,94 @@
+{"recv":1795676537.3423028,"line":"2026/11/26 07:02:17.338623 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676537.3423028,"line":"2026/11/26 07:02:17.338745 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676537.3423028,"line":"2026/11/26 07:02:17.338810 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676544.869291,"line":"2026/11/26 07:02:24.866853 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] down -> up"}
+{"recv":1795676544.869291,"line":"2026/11/26 07:02:24.867236 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state Connect, prior events ConnectRetry_timer_expired, BGP_Start, fd 25"}
+{"recv":1795676545.6449401,"line":"2026/11/26 07:02:25.640829 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676545.7825232,"line":"2026/11/26 07:02:25.781173 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676547.0739338,"line":"2026/11/26 07:02:27.071623 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676558.2923977,"line":"2026/11/26 07:02:38.291168 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676558.2923977,"line":"2026/11/26 07:02:38.291308 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676558.2923977,"line":"2026/11/26 07:02:38.291362 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676566.1213245,"line":"2026/11/26 07:02:46.120621 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676566.1213245,"line":"2026/11/26 07:02:46.120801 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state Connect, prior events ConnectRetry_timer_expired, BGP_Start, fd 25"}
+{"recv":1795676566.6355836,"line":"2026/11/26 07:02:46.632709 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676566.7276657,"line":"2026/11/26 07:02:46.726977 BGP: [HZN6M-XRM1G] %NOTIFICATION: received from neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676569.060987,"line":"2026/11/26 07:02:49.057849 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676570.3504236,"line":"2026/11/26 07:02:50.348472 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676581.345299,"line":"2026/11/26 07:03:01.341374 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676581.345299,"line":"2026/11/26 07:03:01.341556 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676581.345299,"line":"2026/11/26 07:03:01.341605 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676589.3418212,"line":"2026/11/26 07:03:09.340304 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676589.3418212,"line":"2026/11/26 07:03:09.340434 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state Connect, prior events ConnectRetry_timer_expired, BGP_Start, fd 25"}
+{"recv":1795676589.6892376,"line":"2026/11/26 07:03:09.685502 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676589.6892376,"line":"2026/11/26 07:03:09.685548 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676590.979036,"line":"2026/11/26 07:03:10.976045 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676602.2449477,"line":"2026/11/26 07:03:22.243358 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676602.2449477,"line":"2026/11/26 07:03:22.243493 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676602.2449477,"line":"2026/11/26 07:03:22.243560 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676610.421393,"line":"2026/11/26 07:03:30.417069 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676610.421393,"line":"2026/11/26 07:03:30.417205 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state OpenSent, prior events TCP_connection_open, TCP_connection_open, fd 25"}
+{"recv":1795676610.4772842,"line":"2026/11/26 07:03:30.472978 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676610.61487,"line":"2026/11/26 07:03:30.613497 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676611.906498,"line":"2026/11/26 07:03:31.903626 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676623.311372,"line":"2026/11/26 07:03:43.308044 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676623.311372,"line":"2026/11/26 07:03:43.308233 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676623.311372,"line":"2026/11/26 07:03:43.308292 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676631.0535293,"line":"2026/11/26 07:03:51.050285 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] down -> up"}
+{"recv":1795676631.0535293,"line":"2026/11/26 07:03:51.050413 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state Connect, prior events ConnectRetry_timer_expired, BGP_Start, fd 25"}
+{"recv":1795676631.5978508,"line":"2026/11/26 07:03:51.592739 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676631.7357085,"line":"2026/11/26 07:03:51.733056 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676633.0252028,"line":"2026/11/26 07:03:53.023373 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676643.9817007,"line":"2026/11/26 07:04:03.979392 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676643.9817007,"line":"2026/11/26 07:04:03.979586 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676643.9817007,"line":"2026/11/26 07:04:03.979655 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676651.6634483,"line":"2026/11/26 07:04:11.662336 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676652.1183743,"line":"2026/11/26 07:04:12.113879 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] down -> up"}
+{"recv":1795676652.9549584,"line":"2026/11/26 07:04:12.953248 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676663.9018035,"line":"2026/11/26 07:04:23.900062 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676663.9018035,"line":"2026/11/26 07:04:23.900163 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676663.9018035,"line":"2026/11/26 07:04:23.900229 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676671.901572,"line":"2026/11/26 07:04:31.896673 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676671.901572,"line":"2026/11/26 07:04:31.896908 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state Connect, prior events ConnectRetry_timer_expired, BGP_Start, fd 25"}
+{"recv":1795676672.2366703,"line":"2026/11/26 07:04:32.233027 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676672.374296,"line":"2026/11/26 07:04:32.373440 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676673.6680503,"line":"2026/11/26 07:04:33.663777 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676684.8885837,"line":"2026/11/26 07:04:44.886415 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676684.8885837,"line":"2026/11/26 07:04:44.886603 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676684.8885837,"line":"2026/11/26 07:04:44.886722 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676693.1596441,"line":"2026/11/26 07:04:53.159166 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676693.1596441,"line":"2026/11/26 07:04:53.159349 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state OpenSent, prior events TCP_connection_open, TCP_connection_open, fd 25"}
+{"recv":1795676693.1648645,"line":"2026/11/26 07:04:53.160435 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676693.3020732,"line":"2026/11/26 07:04:53.300801 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676694.5924,"line":"2026/11/26 07:04:54.591244 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676705.9825532,"line":"2026/11/26 07:05:05.980893 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676705.9825532,"line":"2026/11/26 07:05:05.981007 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676705.9825532,"line":"2026/11/26 07:05:05.981074 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676713.958281,"line":"2026/11/26 07:05:13.955460 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676713.958281,"line":"2026/11/26 07:05:13.955717 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state Connect, prior events ConnectRetry_timer_expired, BGP_Start, fd 25"}
+{"recv":1795676714.294551,"line":"2026/11/26 07:05:14.293408 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676714.294551,"line":"2026/11/26 07:05:14.293443 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676715.585308,"line":"2026/11/26 07:05:15.583742 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676726.665697,"line":"2026/11/26 07:05:26.660449 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676726.665697,"line":"2026/11/26 07:05:26.660598 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676726.665697,"line":"2026/11/26 07:05:26.660691 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676734.9375877,"line":"2026/11/26 07:05:34.935961 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] down -> up"}
+{"recv":1795676734.9375877,"line":"2026/11/26 07:05:34.936187 BGP: [YZN21-6KS42][EC 33554465] 10.255.0.2 [FSM] Ignoring event BGP_Start in state OpenSent, prior events TCP_connection_open, TCP_connection_open, fd 25"}
+{"recv":1795676734.9731758,"line":"2026/11/26 07:05:34.971105 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676735.019042,"line":"2026/11/26 07:05:35.016585 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676735.019042,"line":"2026/11/26 07:05:35.016653 BGP: [HTQD2-0R1WR][EC 33554451] bgp_process_packet: BGP OPEN receipt failed for peer: 10.255.0.2"}
+{"recv":1795676736.2625017,"line":"2026/11/26 07:05:36.262109 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676747.3205626,"line":"2026/11/26 07:05:47.316118 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676747.3205626,"line":"2026/11/26 07:05:47.316289 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676747.3205626,"line":"2026/11/26 07:05:47.316359 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676755.5658302,"line":"2026/11/26 07:05:55.561032 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676755.703722,"line":"2026/11/26 07:05:55.701411 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676756.0495799,"line":"2026/11/26 07:05:56.048392 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676756.9970477,"line":"2026/11/26 07:05:56.992082 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}
+{"recv":1795676768.229401,"line":"2026/11/26 07:06:08.224993 BFD: [SEY1D-NT8EQ] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] up -> down reason:control-expired"}
+{"recv":1795676768.229401,"line":"2026/11/26 07:06:08.225143 BGP: [HZN6M-XRM1G] %NOTIFICATION(Hard Reset): sent to neighbor 10.255.0.2 6/10 (Cease/BFD Down) 0 bytes "}
+{"recv":1795676768.229401,"line":"2026/11/26 07:06:08.225217 BGP: [PXVXG-TFNNT] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Down BGP Notification send"}
+{"recv":1795676776.4373863,"line":"2026/11/26 07:06:16.437008 BGP: [N9HHH-F8H1M] %ADJCHANGE: neighbor 10.255.0.2(vm-pathwatch-2r-b) in vrf default Up"}
+{"recv":1795676776.4373863,"line":"2026/11/26 07:06:16.437044 BGP: [HZN6M-XRM1G] %NOTIFICATION: sent to neighbor 10.255.0.2 6/7 (Cease/Connection Collision Resolution) 0 bytes "}
+{"recv":1795676776.5101607,"line":"2026/11/26 07:06:16.508282 BFD: [J1C6V-VMRW5] state-change: [mhop:no peer:10.255.0.2 local:10.255.0.1 vrf:default ifname:pw-wg0] init -> up"}
+{"recv":1795676777.5905728,"line":"2026/11/26 07:06:17.587348 BGP: [M59KS-A3ZXZ] bgp_update_receive: rcvd End-of-RIB for IPv4 Unicast from 10.255.0.2 in vrf default"}

@@ -22,6 +22,8 @@ __pycache__/
 .venv/
 target/
 bin/
+# Two-region lab: built binaries, rendered configs, raw drill/bench output before scrubbing.
+build/
 *.log
 
 # Stable ledger lock and crash-interrupted unique journal staging files.

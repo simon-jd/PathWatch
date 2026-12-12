@@ -15,4 +15,7 @@ On-prem side of the Azure ↔ home WireGuard + FRR link used by the failover dri
 
 Two logical tunnels share one NVA and one physical path, so this measures failure
 detection, not high availability. Running it needs a deployed `azure-hybrid` environment.
+A two-region variant with an FRR router on each of two Azure VMs is in
+[lab/tworegion](../tworegion/) ([results](../../docs/evidence/azure-two-region-2026-11-26-drill/README.md));
+its two tunnels also share the VMs' NICs and the Azure backbone.
 Operator runbook (Chinese): [docs/dev/notes/lab-hybrid.md](../../docs/dev/notes/lab-hybrid.md).

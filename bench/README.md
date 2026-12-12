@@ -2,6 +2,9 @@
 
 Fixed-rate benchmark of the edge proxy against Envoy and NGINX on one machine. Results and
 method: [docs/evidence/README.md](../docs/evidence/README.md#edge-proxy-vs-envoy-and-nginx-one-machine).
+The two-region `TCP_NODELAY` A/B (`tworegion_nodelay.py`, `tworegion_load.sh`,
+`tworegion-proxy.toml`) runs h2load and the proxy on two Azure VMs instead:
+[results](../docs/evidence/azure-two-region-2026-11-26-nodelay/README.md).
 
 - `setup.sh` downloads and builds the pinned tools (wrk2, h2load, Envoy, NGINX; see
   [tools.lock.json](tools.lock.json)) into `.cache/task13`. Needs GCC/G++, CMake, Make,

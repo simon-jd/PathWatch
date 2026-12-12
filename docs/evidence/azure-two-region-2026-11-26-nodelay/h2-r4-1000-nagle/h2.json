@@ -1,0 +1,27 @@
+{
+  "records": 119500,
+  "success": 119500,
+  "http_failed": 0,
+  "stream_failed": 0,
+  "statuses": {
+    "200": 119500
+  },
+  "max_completion_lag_us": 3478,
+  "format": "65536 little-endian uint64 counts, success responses only",
+  "units": "us",
+  "collector_elapsed_s": 120.0132550620001,
+  "quantiles": {
+    "p50_us_bounds": [
+      245632,
+      245759
+    ],
+    "p99_us_bounds": [
+      251648,
+      251775
+    ],
+    "p999_us_bounds": [
+      252416,
+      252543
+    ]
+  }
+}

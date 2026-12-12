@@ -1,0 +1,98 @@
+{
+  "git_sha": "fe7b9137fc67af9412d5156c9d733253558788a7",
+  "git_dirty_bench_lab_proxy": false,
+  "input_sha256": {
+    "local": {
+      "bench/tworegion_load.sh": "c2d15a18dd805a1d30cbc7fedcff83389f9acbaa624b1e270e5ea66afb752d21",
+      "bench/collect.py": "1a9b0691ffa0e9cb1ac5d2492396dbf598b0d304c6feaf176f7c3b0474a2440a",
+      "bench/analyze.py": "9fced625d10f49e581b8068f242d5b3f4db12867e20ee86f4a25060d4b73f6f5",
+      "lab/tworegion/vm_setup.sh": "381e3591b7ff30889b3a1eb52755383aa4415fc0799a026754ae450dba99dc36",
+      "bench/tworegion-proxy.toml": "f338c8d1b0e358e5c4a7b996dfa9d8a17ef55e0ce62a2172b38add250b75625b"
+    },
+    "remote": {
+      "a": {
+        "bench/tworegion_load.sh": "c2d15a18dd805a1d30cbc7fedcff83389f9acbaa624b1e270e5ea66afb752d21",
+        "bench/collect.py": "1a9b0691ffa0e9cb1ac5d2492396dbf598b0d304c6feaf176f7c3b0474a2440a",
+        "bench/analyze.py": "9fced625d10f49e581b8068f242d5b3f4db12867e20ee86f4a25060d4b73f6f5",
+        "lab/tworegion/vm_setup.sh": "381e3591b7ff30889b3a1eb52755383aa4415fc0799a026754ae450dba99dc36"
+      },
+      "b": {
+        "bench/tworegion-proxy.toml": "f338c8d1b0e358e5c4a7b996dfa9d8a17ef55e0ce62a2172b38add250b75625b",
+        "lab/tworegion/vm_setup.sh": "381e3591b7ff30889b3a1eb52755383aa4415fc0799a026754ae450dba99dc36"
+      }
+    }
+  },
+  "sites": {
+    "generator": {
+      "site": "a",
+      "location": "westus",
+      "vm_size": "Standard_D2pls_v5"
+    },
+    "proxy_and_echo": {
+      "site": "b",
+      "location": "francecentral",
+      "vm_size": "Standard_D2als_v7"
+    }
+  },
+  "versions": {
+    "a": {
+      "frr": "FRRouting 8.4.4 (vm-pathwatch-2r-a) on Linux(7.0.0-1020-azure).",
+      "wireguard_tools": "wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/",
+      "kernel": "7.0.0-1020-azure",
+      "arch": "aarch64",
+      "h2load": "h2load nghttp2/1.59.0",
+      "python": "Python 3.12.3",
+      "iproute2": "ip utility, iproute2-6.1.0, libbpf 1.3.0",
+      "os": "Ubuntu 24.04.5 LTS"
+    },
+    "b": {
+      "frr": "FRRouting 8.4.4 (vm-pathwatch-2r-b) on Linux(7.0.0-1020-azure).",
+      "wireguard_tools": "wireguard-tools v1.0.20210914 - https://git.zx2c4.com/wireguard-tools/",
+      "kernel": "7.0.0-1020-azure",
+      "arch": "x86_64",
+      "h2load": "h2load nghttp2/1.59.0",
+      "python": "Python 3.12.3",
+      "iproute2": "ip utility, iproute2-6.1.0, libbpf 1.3.0",
+      "os": "Ubuntu 24.04.5 LTS"
+    }
+  },
+  "build_info": {
+    "git_sha": "25d99b27d1b86d595878a84d4e8582b3a0344ba5",
+    "git_dirty_proxy_or_echo": false,
+    "rust_image": "rust:1.99.1-slim-bookworm",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "go_image": "golang:1.26.8-bookworm",
+    "go": "go version go1.26.8 linux/amd64",
+    "edge_proxy_sha256": "f1de81e5a34a38eff707b5bcabf1d8dbeddf7aba2ffd90950cb2953b7f244f68",
+    "echo_sha256": "f8c6fb0aed359c6b9c243a1111c81ce5321671311e6944c4dabb9ff738f8ff90",
+    "edge_proxy_arch": "x86-64",
+    "built_utc": "2026-11-26T02:39:36Z"
+  },
+  "build_info_git_sha_equals_head": false,
+  "proxy_config": "# bench/pathwatch-proxy.toml for the two-region TCP_NODELAY A/B (bench/tworegion_nodelay.py):\n# identical routes, cluster, circuit and pool; only the listener binds the VM's NIC (h2load\n# runs on the other region's VM) and the paths point at /opt/pathwatch/bench on site b.\nlisteners = [{addr=\"0.0.0.0:18443\", tls={certs=[{sni=\"bench.pathwatch.test\",cert=\"/opt/pathwatch/bench/cert.pem\",key=\"/opt/pathwatch/bench/key.pem\"}]}}]\nroutes = [{host=\"bench.pathwatch.test\",path_prefix=\"/\",cluster=\"echo\"}]\nclusters = [{name=\"echo\",endpoints=[\"http://127.0.0.1:19090\"],lb=\"least_request\",circuit={max_requests=1024,max_pending=1024,request_timeout_ms=10000}}]\nmanagement = {addr=\"127.0.0.1:19092\"}\n[pool]\nmax_connections = 512\nrequest_timeout_ms = 10000\ndrain_timeout_ms = 5000\n",
+  "parameters": {
+    "rates": [
+      1000,
+      5000
+    ],
+    "rounds": 5,
+    "duration_s": 120,
+    "warmup_s": 15,
+    "modes": {
+      "nodelay": {},
+      "nagle": {
+        "PATHWATCH_DOWNSTREAM_NODELAY": "0"
+      }
+    },
+    "h2load": "-t4 -c100 -m16 --rps=rate/100",
+    "planned_cells": 20,
+    "order": "even rounds nodelay first, odd rounds nagle first"
+  },
+  "differences_from_loopback_matrix": "(recorded in the manifest): h2load on site a, proxy+echo on site b (~150 ms RTT\ninstead of loopback), Ubuntu's nghttp2-client instead of the pinned build, no CPU pinning, no\nLD_PRELOAD observer (the duration check uses h2load's own \"duration is over for thread #N\" lines,\nand the wall time is taken around the ssh call, so it includes ssh overhead), CPU from\n/proc/<pid>/stat ticks only (no pidstat), CPU per request and achieved rps (completed requests /\nh2load-reported elapsed time) reported as the median of the per-round values, default rates 1000\nand 5000 (h2load caps at -c100 x -m16 = 1600 streams in flight; at ~150 ms RTT that is ~10k rps,\nso 10k/20k cannot be offered).",
+  "rtt_underlay_ping": "PING <vm-b> (<vm-b>) 56(84) bytes of data.\n\n--- <vm-b> ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss, time 3806ms\nrtt min/avg/max/mdev = 145.426/147.843/153.247/2.629 ms\n",
+  "start_utc": "2026-11-26T07:30:30Z",
+  "end_utc": "2026-11-26T08:25:19Z",
+  "completed_cells": 20,
+  "measured_cells": 19,
+  "input_hashes_unchanged": true
+}
