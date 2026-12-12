@@ -73,3 +73,9 @@ querygen using a fresh in-memory TLS key and a pinned public certificate.
 Report returns a synthetic acknowledgement with the batch ID and count.
 This tests transport reachability only. It does not perform durable ingest.
 The short querygen run is a connectivity check and supplies no trial data.
+
+## One-way replay
+
+[Replay protocol and decision rule](replay.md) documents the archived
+timeout, local fault, observation window and functional checks. The replay
+uses a fresh lab and is separate from the repeated application-load trials.
