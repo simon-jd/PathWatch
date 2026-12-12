@@ -54,3 +54,37 @@ docker run "${check[@]}" --name oppw-wg-check --cap-add NET_ADMIN oppw-frr:8.4.4
 The disposable Ubuntu container created a kernel WireGuard interface with
 only `NET_ADMIN` added. `wg show interfaces` returned `oppw-test`, and deletion
 succeeded. The installed `wireguard-tools` version was `1.0.20210914-1ubuntu4`.
+
+## Four-container smoke (2026-12-12 UTC)
+
+Both stock builds requested `CAP_SYS_ADMIN` at startup in zebra, bgpd and
+bfdd. With only `NET_ADMIN` added, `cap_set_proc` returned "Operation not
+permitted". The lab uses one network namespace per router and has no
+namespace-switching requirement. [build-daemons.sh](build-daemons.sh)
+removes the extra request from those daemons and from mgmtd on 10.7.1.
+FRR still changes to its service user and manages its other capabilities.
+The rebuilt daemons use the original images' runtime libraries and CLI.
+The binaries differ from the stock packages. This limits comparisons with
+previous deployments. No deployment files changed.
+
+| Local image | Daemon source | Image ID |
+| --- | --- | --- |
+| `oppw-router:8` | Ubuntu source package `8.4.4-1.1ubuntu6.8` with distribution patches | `sha256:9973a8e7bb34991395952790bac267737acb6e406f26076c5892c8db955d30f2` |
+| `oppw-router:10` | FRRouting tag `frr-10.7.1` with archive checksum in Dockerfile.router10 | `sha256:7e6d3410da513ba1673da2acb9b70cc767781cf83eff730e48f70c3367703fe9` |
+
+[Build and run instructions](README.md) use Go 1.27.3 for the endpoints
+in this run. All four containers used CPUs 24–31 (efficiency cores),
+128 CPU shares and only `NET_ADMIN` added, on Linux 7.0.0-48-generic.
+The Alpine router also includes `wireguard-tools-wg` 1.0.20250521-r0
+and `iptables` 1.8.11-r1.
+
+| Version | Command after `python3 lab.py` | Result |
+| --- | --- | --- |
+| 10.7.1 | `smoke --version 10.7.1 --profile bfd --helper off` | PASS, including both BFD peers up on each router |
+| 8.4.4 | `up --version 8.4.4 --profile tuned --helper on` then `down` | PASS, both routers showed `Helper*` on both peers and 3/9 s negotiated timers |
+
+Both checks reached both tunnel peers. Each router learned a valid path
+per peer with local preferences 200/100 and installed the primary route
+through `pw-wg0`. Client ping, TCP echo, querygen HTTPS GET and gRPC Report
+succeeded. No lab containers or networks remained after cleanup. No fault
+was injected and these checks supply no failover measurements.

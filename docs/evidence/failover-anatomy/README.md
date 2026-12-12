@@ -1,0 +1,75 @@
+# Local failover lab
+
+Run one lab at a time. It creates four containers and four internal Docker
+bridges. Nothing is published on the host. It uses no deployed addresses,
+cloud credentials, remote configuration or host network namespace.
+
+```text
+                       primary   10.212.0.0/29   pw-wg0
+                      +--------------------------------+
+client --- home --- r-home                          r-cloud --- cloud --- server
+                      +--------------------------------+
+                       backup    10.212.1.0/29   pw-wg1
+```
+
+The two LANs are `10.212.2.0/29` and `10.212.3.0/29`. Each router is .2
+on its LAN, each endpoint .3. The endpoints have a route to the opposite
+LAN via the adjacent router. The only path between LANs uses the eBGP
+routes installed by zebra. Home (AS 64512) and cloud (AS 65010) peer on
+`10.212.4.0/30` and `10.212.4.4/30` inside kernel WireGuard. Each router
+advertises only its own LAN and accepts only the other LAN, with local
+preferences 200 on the primary and 100 on the backup. WireGuard uses UDP
+27201 and 27202 on separate bridges. Each device gets a new private key
+inside its own container.
+
+## Build
+
+Start in this directory on Linux/amd64 with Docker, Bash, Python 3 and the
+Go toolchain specified by the repository. Follow [environment.md](environment.md)
+to build `oppw-frr:8.4.4` first. Set `LAB_CPUS` to the CPU set reserved for
+the build and `LAB_BIN` to an absolute scratch directory for the two lab
+executables. The router builds use the distribution runtime libraries and
+the corresponding FRR source with a smaller capability request.
+
+```bash
+set -euo pipefail
+mkdir -p "${LAB_BIN:?set LAB_BIN}"
+export LAB_BIN LAB_CPUS
+for v in 10 8; do
+    tar cf - "Dockerfile.router$v" build-daemons.sh |
+        DOCKER_BUILDKIT=0 docker build --cpuset-cpus "${LAB_CPUS:?set LAB_CPUS}" \
+            --cpu-shares 128 --force-rm -f "Dockerfile.router$v" -t "oppw-router:$v" -
+done
+CGO_ENABLED=0 go build -p 4 -trimpath -o "$LAB_BIN/echo" echo.go
+CGO_ENABLED=0 go build -p 4 -trimpath -o "$LAB_BIN/querygen" ../../../deploy/cmd/querygen
+```
+
+## Functional smoke
+
+```bash
+python3 lab.py smoke --version 10.7.1 --profile bfd --helper off
+python3 lab.py smoke --version 8.4.4 --profile tuned --helper on
+```
+
+`smoke` starts, checks and tears down the lab. For inspection, substitute
+`up` to leave a healthy lab running. Use `check` with the same profile to
+probe it again and `down` for cleanup. Startup refuses to reuse an existing
+lab. Cleanup uses IDs selected by both Docker labels (`project=oppw`,
+`lab=failover-anatomy`) and an exact list of `oppw-anatomy-` names. It
+removes containers before networks, leaving images and host files intact.
+
+`baseline` uses BGP 60/180 s, `tuned` uses 3/9 s and `bfd` pairs 60/180 s
+with a BFD profile of 300 ms transmit/receive and multiplier 3. Helper
+`on` leaves FRR's default intact. Helper `off` sets
+`bgp graceful-restart-disable` on both routers. CPU selection uses
+`OP_MEASURE_CPUS`, then `OP_DEV_CPUS_NOW`, then `LAB_CPUS`.
+
+The startup check waits for both peers and both paths on each router,
+checks preferences and the primary kernel routes, and requires both BFD
+peers up on each side for the BFD profile. It pings both tunnel peers
+and probes the server from the client. The server echoes bytes on TCP
+27211. On 27210 it serves HTTPS GET and gRPC Report for the repository's
+querygen using a fresh in-memory TLS key and a pinned public certificate.
+Report returns a synthetic acknowledgement with the batch ID and count.
+This tests transport reachability only. It does not perform durable ingest.
+The short querygen run is a connectivity check and supplies no trial data.

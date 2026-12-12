@@ -1,0 +1,21 @@
+FROM quay.io/frrouting/frr:10.7.1 AS build
+WORKDIR /src
+RUN apk add --no-cache build-base autoconf automake bash libtool linux-headers \
+        flex bison gawk python3-dev elfutils-dev libcap-dev json-c-dev \
+        readline-dev c-ares-dev lua5.3-dev rtrlib-dev protobuf-c-dev \
+        protobuf-c-compiler texinfo curl tar pkgconf bsd-compat-headers \
+    && curl -fsSL https://codeload.github.com/FRRouting/frr/tar.gz/refs/tags/frr-10.7.1 -o frr.tar.gz \
+    && echo "6aaf9d89deb94eeda6acceaa6fe48d8cd365d0908231e58f628538ff49696fc4  frr.tar.gz" | sha256sum -c - \
+    && tar xzf frr.tar.gz --strip-components=1
+RUN ./bootstrap.sh \
+    && ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
+        --sbindir=/usr/lib/frr --libdir=/usr/lib --enable-rpki --enable-vtysh \
+        --enable-multipath=64 --enable-vty-group=frrvty --enable-user=frr \
+        --enable-group=frr --enable-pcre2posix --enable-scripting --disable-doc
+COPY build-daemons.sh .
+RUN sh build-daemons.sh
+
+FROM quay.io/frrouting/frr:10.7.1
+LABEL project=oppw
+RUN apk add --no-cache wireguard-tools-wg iptables
+COPY --from=build /out/ /usr/lib/frr/
