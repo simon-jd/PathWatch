@@ -1,0 +1,7 @@
+# Local routers and workload endpoints. No cloud lab entrypoint or configuration.
+FROM ubuntu:24.04
+LABEL project=oppw
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        'frr=8.4.4-*' wireguard-tools iproute2 iptables iputils-ping fping python3 procps \
+    && rm -rf /var/lib/apt/lists/*
