@@ -32,3 +32,6 @@ docs/**/.azure-ledger.json.*.tmp
 
 # Local opt-in after successful initial bootstrap and reviewed migration.
 infra/bootstrap/backend.tf
+
+# Scratch captures and binaries for the local failover lab.
+docs/evidence/failover-anatomy/out/

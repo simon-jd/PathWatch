@@ -1,5 +1,8 @@
 # Local failover lab
 
+See [findings and limits](findings.md) for the 230 s replay, route
+changes, application recovery and detection of forwarding failures.
+
 Run one lab at a time. It creates four containers and four internal Docker
 bridges. Nothing is published on the host. It uses no deployed addresses,
 cloud credentials, remote configuration or host network namespace.
@@ -112,3 +115,41 @@ trial from its traces in this directory with:
 ```bash
 python3 -c 'import json, sys, pathlib, results; print(json.dumps(results.analyze(pathlib.Path(sys.argv[1])), indent=2))' "${OUT:?}/tuned-F1a-a/01"
 ```
+
+## Rebuild the tables
+
+Use Python 3.10 or newer. Keep only accepted measurement windows under
+`OUT`, one subdirectory per unit name. Store interrupted and overlapping
+attempts separately. Include failed captures in their assigned slots.
+After the replay, and again when all units are available, run the
+corresponding offline steps here.
+
+```bash
+python3 summarize.py replay "${OUT:?}/one-way-baseline" > "$OUT/replay.json"
+python3 summarize.py collect "$OUT" > "$OUT/trials.jsonl"
+python3 summarize.py tables "$OUT/trials.jsonl" > "$OUT/tables.md"
+```
+
+`collect` checks each assignment against the schedule, recomputes complete
+trials from the raw streams and retains the error class for failed captures.
+`tables` works from the reduced records alone. Each row describes five
+assignments. OK means capture complete. Pairs counts complete helper on/off
+pairs for the same fault, repetition, profile and version. Baseline controls
+also match repetitions across faults. Times are medians in milliseconds
+with the number observed in parentheses. A dash means no observation or
+an inapplicable field. No missing delay contributes a zero.
+
+* **Routes.** S/P/L counts trials with a switch, continuous primary, or
+  route loss without a switch. Stale counts trials with a sampled stale
+  primary path. Both is the first simultaneous backup state. H/C/T/– counts
+  first NOTIFICATION sends by home, cloud, both tied, or neither observed.
+* **Traffic.** Failed/total sums calls. N/R/U counts trials with no failures,
+  observed recovery, or failure without observed recovery. Recovery is
+  relative to injection. Δ starts at simultaneous backup and requires a
+  fresh attempt. Gaps report exact observations separately from lower
+  bounds (≥). The per-trial records include first and last failed slots.
+* **TCP and F4.** E/C/U counts echo, closure or unconfirmed status. Only
+  TCP Δ demonstrates a fresh echo on the original socket after both routes
+  switched. Without a joint switch, E uses fault application as its reference.
+  Alarm and alarm timeout include only F4 trials with stable control checks.
+  Subtract Stable F4 from OK for control exceptions in those cells.

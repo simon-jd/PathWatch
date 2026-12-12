@@ -58,6 +58,14 @@ p50 was close (0.940-1.350 ms vs 0.900-1.160 ms), its HTTP/2 p50 clearly higher
 (0.318-0.614 ms vs 0.108-0.197 ms), and its CPU per request higher in every cell. There is
 a single backend, so load-balancing algorithms are not compared.
 
+### What happened in the 230 s failover timeout?
+
+The [local reconstruction](docs/evidence/failover-anatomy/findings.md) tests
+one-way loss and FRR graceful restart helper mode separately. It tracks when
+both routers switch, when GET and gRPC Report succeed again and whether a
+TCP socket survives. [Reproduce the lab](docs/evidence/failover-anatomy/README.md)
+on one Linux host without a cloud deployment.
+
 ## Running it
 
 Linux amd64 with Python 3, [uv](https://docs.astral.sh/uv/), make and curl. Toolchains

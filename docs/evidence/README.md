@@ -45,11 +45,12 @@ Five trials per profile; medians, rounded up to the millisecond:
 
 Limits: both tunnels share one NVA, one host and one physical path, so this measures
 failure detection, not high availability (a later drill with a router in each of two Azure
-regions is [below](#bgpbfd-failover-between-two-azure-regions-two-vms)). Five trials per profile. The first campaign
-failed (no route switch within 230 s; kept as `run-ppi84rri`): a one-way drop let the two
-sides expire their hold timers at different times, and `no bgp graceful-restart` in FRR
-8.4.4 leaves GR helper mode on. The passing run drops both directions and uses
-`bgp graceful-restart-disable`.
+regions is [below](#bgpbfd-failover-between-two-azure-regions-two-vms)). Five trials per profile. In the first campaign
+(`run-ppi84rri`), home still showed the primary route at the 230 s deadline.
+The passing campaign changed two things together, dropping traffic in both
+directions and setting `bgp graceful-restart-disable`. The failed run lacks
+the exact drop rule and live GR mode. The [local follow-up](failover-anatomy/findings.md)
+tests the two explanations separately.
 
 ## BGP/BFD failover between two Azure regions (two VMs)
 
