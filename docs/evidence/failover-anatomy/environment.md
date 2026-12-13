@@ -139,3 +139,23 @@ exited successfully and had no recorded overlap or preemption.
 The fault window was 230 s inside that reservation. No application load
 ran during the fault. Historical results use a different deployment and
 CPU allocation.
+
+## Timed matrix (2026-12-12 to 2026-12-13 UTC)
+
+The collector and all four containers shared logical CPUs 0–7 (four
+performance cores with SMT) and 16–23 (eight efficiency cores) on Linux
+7.0.0-48-generic. Each container had 128 CPU shares. Both router versions
+used the rebuilt daemons above. The [27 reservations](windows.csv) all
+exited with status 0 and no recorded overlap or preemption. Each trial's
+fault interval fell inside its unit's reservation.
+
+All 270 captures completed across 54 cells, with five matched helper
+pairs per profile, fault and version. The 3/9 s and BFD profiles each
+account for 120 trials. The 60/180 s profile without BFD accounts for 30.
+Capture completion includes outages and application timeouts.
+
+The [trial records](trials.jsonl) contain the inputs and reduced observations
+in schedule order. The unit and the record's position within it identify
+the numbered raw directory. Recomputing every result from the original
+traces with [collect](README.md#rebuild-the-tables) reproduced the saved
+records. The full streams stay outside the repository.

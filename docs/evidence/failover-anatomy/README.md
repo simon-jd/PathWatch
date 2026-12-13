@@ -118,7 +118,12 @@ python3 -c 'import json, sys, pathlib, results; print(json.dumps(results.analyze
 
 ## Rebuild the tables
 
-Use Python 3.10 or newer. Keep only accepted measurement windows under
+To reproduce the tables from the [270 recorded trials](trials.jsonl), run
+`python3 summarize.py tables trials.jsonl` here with Python 3.10 or newer.
+The [window log](windows.csv) groups the records by unit. The separate
+ping-only replay and functional checks are excluded.
+
+For a new experiment, keep only accepted measurement windows under
 `OUT`, one subdirectory per unit name. Store interrupted and overlapping
 attempts separately. Include failed captures in their assigned slots.
 After the replay, and again when all units are available, run the
