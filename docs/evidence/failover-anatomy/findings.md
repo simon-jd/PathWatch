@@ -50,8 +50,19 @@ reconnect. Only a new echo on the original TCP socket demonstrates survival.
   it (F3b) restored both primaries in 40/40. Cloud briefly used backup in
   14, home in none. Median GET, Report and original-socket echo times from
   injection were 5.386, 6.468 and 6.461 s respectively.
-* **Forwarding loss (F4)** left both primary routes installed in all 40
-  trials. Neither request stream recovered within 30 s.
+
+## What caught the forwarding black hole?
+
+**PathWatch's TCP probe and CUSUM flagged all 40 F4 trials in a median
+2.032 s from injection** (range 1.813–2.289 s). Both routers kept their
+primary routes for 30 s. BGP connection counters stayed unchanged and
+every configured BFD peer was up at the final check. Neither GET nor
+Report recovered in that window.
+
+The [lab detector](README.md#f4-detection) fired on the fourth consecutive
+TCP timeout in every trial. It used a fixed 5% reference failure rate and
+updated twice per second. Production uses five-minute latency windows and
+a learned baseline. These times measure local detection only.
 
 ## Limits
 

@@ -181,3 +181,68 @@ showing the increase ended between +50.850 and +51.197 s. Read
 `bgpTimerLastRead` in milliseconds from the last sample. For GETs in
 `client-load.jsonl`, select slots due inside the window with code `200`
 and split by whether `end_ns` exceeded `fault.json`'s `cutoff_ns`.
+
+## F4 detection
+
+The [F4 rules](faults.py) blocked forwarding between client and server on
+the primary tunnel. Router traffic bypassed those rules. In all 40 trials
+both kernel routes stayed on primary. At the final check, all BGP peers
+were Established with unchanged connection and drop counters, and all
+configured BFD peers were up. There were **zero control exceptions and
+zero alarm timeouts** by 30 s.
+
+| Profile | Alarms / stable trials | First failed probe due (s) | First alarm (s) | Alarm range (s) | From first failed slot to alarm (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 3/9 s | 20/20 | 0.114 | 1.915 | 1.813–2.289 | 1.801 |
+| BFD 300 ms × 3 | 20/20 | 0.349 | 2.149 | 1.819–2.245 | 1.801 |
+| Combined | 40/40 | 0.231 | 2.032 | 1.813–2.289 | 1.801 |
+
+Times are medians except for ranges. The clock starts just before the
+first injection command. The last column subtracts the scheduled time
+of the first failed probe in each trial before taking the median. That
+slot occurred later in the BFD trials. Both profiles took the same
+median time from that slot to the alarm, to the nearest millisecond.
+
+[The client](load.go) called the [PathWatch TCP probe](../../../probe/internal/tcpprobe/tcp.go)
+every 500 ms with a 300 ms deadline. All 2,400 probes due in the windows
+timed out. With the [fixed 5% reference](matrix.md#reduction-and-decision-rules),
+each failure adds about 3.859 to the [upper CUSUM](../../../ingest/internal/anomaly/cusum.go)
+before clamping. Three failures give 11.577, below the threshold of 12.
+The fourth crossed it in every trace. Three 500 ms intervals and the
+last timeout account for about 1.8 s, plus the wait for the first slot.
+This is a per-probe lab alarm. The production job evaluates latency
+over five-minute windows.
+
+One GET and one Report succeeded during injection in trial 03 of
+`bfd-F4-b`. Both finished before the recorded end of injection.
+The other 23,999 GETs and 11,999 Reports failed. Neither stream recovered.
+To inspect a raw trial, compare `end_ns` in `client-load.jsonl` against
+`applied_ns` in `fault.json`. For probes, count consecutive failures
+through the first `alarm` and check the recorded `sum` at each completion.
+
+Recompute the timing columns from [the trial records](trials.jsonl).
+The [full table](tables.md#application-impact-and-f4-detection) separates
+versions, helper modes and timeouts.
+
+```bash
+python3 - <<'PY'
+import json
+from statistics import median
+
+with open("trials.jsonl") as source:
+    trials = [r for r in map(json.loads, source) if r["fault"] == "F4"]
+for profile in ("tuned", "bfd", "all"):
+    group = [r for r in trials if profile in ("all", r["profile"])]
+    complete = [r["result"] for r in group if r["status"] == "complete"]
+    stable = [r["probe"] for r in complete if r["control_stable"]]
+    alarms = [p for p in stable if p["alarm_ms"] is not None]
+    print(profile, "assigned, complete, stable, alarms",
+          len(group), len(complete), len(stable), len(alarms))
+    if alarms:
+        due = [p["first_failed_ms"] for p in alarms]
+        times = [p["alarm_ms"] for p in alarms]
+        delay = [t - d for t, d in zip(times, due)]
+        fields = median(due), median(times), min(times), max(times), median(delay)
+        print("seconds", *(f"{v / 1000:.3f}" for v in fields))
+PY
+```

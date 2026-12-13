@@ -68,6 +68,11 @@ With two-way loss both routers switched in all ten trials. From that
 switch, median time to a fresh GET was 29.8 ms and to a gRPC Report was
 40.579 s. The original TCP echo socket closed in all ten. The archived
 run lacks the exact rule and live helper state.
+
+In a separate [forwarding failure test](docs/evidence/failover-anatomy/findings.md#what-caught-the-forwarding-black-hole),
+both routers kept the primary route for 30 s. PathWatch TCP probes with a
+per-probe CUSUM detected all 40 failures in a median 2.032 s in the lab.
+
 [Reproduce the lab](docs/evidence/failover-anatomy/README.md) on one Linux host.
 
 ## Running it
