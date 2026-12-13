@@ -1,49 +1,63 @@
-# Why did the primary route last 230 seconds?
+# Why did home keep the primary route for 230 seconds?
 
-The [local replay](replay.md#result-on-2026-12-12) reproduced the 230 s
-timeout on home. Cloud switched at +173.631 s, yet all 2,299 ping
-observations timed out. Home received another keepalive and its primary
-BGP session remained Established. Neither side showed a stale primary
-path in 230 samples per router. The replay alone cannot establish whether
-graceful restart (GR) helper mode was necessary. The archived run lacks
-the live GR state and exact drop rule.
+**Dropping only home → cloud traffic on the primary reproduced the
+timeout with graceful restart (GR) helper on (5/5) and off (5/5).**
+With FRR 8.4.4, 60/180 s BGP timers and no BFD, reversing the drop made
+cloud keep the primary instead. With both directions blocked, both routers
+switched in 10/10 trials. The [matched controls](tables.md#matched-baseline-comparisons) show that
+helper was neither necessary nor sufficient for home to keep the primary. The
+[archived drill](replay.md#what-the-archived-timeout-establishes) lacks the
+exact rule and negotiated state, so its cause remains uncertain.
 
-| Question | Observation |
-| --- | --- |
-| Did home keep the primary for 230 s with one-way loss and helper enabled? | Yes, in the single ping-only replay. No home withdrawal or switch. |
-| Which directions and helper modes reproduced that outcome under load? | Pending |
-| After both routes switched, how long did GET, Report and a TCP echo take? | Pending |
-| Did a TCP probe detect a forwarding black hole with stable BGP and BFD? | Pending |
+In the [ping-only replay](replay.md#result-on-2026-12-12), cloud logged
+Hold Timer Expired and switched at +173.631 s. Home had received another
+keepalive, resetting its 180 s hold timer. In all 20 [loaded one-way trials](README.md#one-way-deadline),
+the side that kept the primary received one more keepalive around +51 s.
+Its session showed Established throughout sampling. The final sample
+put the last read 178–179 s earlier. Neither router showed a stale primary
+in the 30 baseline trials.
 
-## How to read the experiment
+Neither one-way baseline recovered by cutoff. All 45,982 pings timed out.
+Of 92,000 GETs due, 545 succeeded, all **after** cutoff. All 46,000 Reports
+failed. The original TCP socket closed in all ten home → cloud trials.
+In the reverse direction, neither closure nor a fresh echo was observed.
 
-The [lab](README.md) uses two independent Docker bridges, kernel WireGuard,
-two FRR routers and a client and server. The [environment](environment.md)
-records the rebuilt daemons and host. The first replay uses FRR 8.4.4,
-60/180 s BGP timers, default helper mode and only 100 ms pings during a
-home-to-cloud drop. A home withdrawal without backup differs from keeping
-the primary. Either can leave the client without replies.
+## When did traffic return?
 
-The [matrix](matrix.md) crosses the two drop directions and bidirectional
-loss with helper on and off. Only the six 230 s cells address the historical
-deadline. The 30 s cells also cover a stopped or restarted routing daemon
-and a forwarding-only drop. Each cell has five assignments. Both FRR
-versions retained helper mode after `bgp graceful-restart disable` in the
-[CLI check](environment.md#cli-and-matrix-functional-checks-2026-12-12-utc).
-The disabled controls use `bgp graceful-restart-disable`.
+[Route changes](tables.md#route-changes) and [application impact](tables.md#application-impact-and-f4-detection)
+cover all 54 cells, five trials each. The medians below pool trials across
+helper modes and tested versions within each row. **Both** runs from fault
+injection to simultaneous backup. **Δ** runs from that event to a fresh
+success after the last failed slot, or the first fresh success if no calls
+failed. Each delay is computed per trial. The shared gRPC channel can
+reconnect. Only a new echo on the original TCP socket demonstrates survival.
 
-Route monitors timestamp kernel changes on both routers. The first time
-both use backup starts the post-switch clock. A fresh GET, a Report on
-a shared gRPC channel and a new echo on the same TCP socket test different
-recovery paths. gRPC can reconnect. The F4 alarm uses PathWatch's TCP
-probe and CUSUM on connection failures with a fixed 5% reference, distinct
-from the deployed five-minute latency detector.
+| Timers | Primary loss | Trials | Both (s) | GET Δ (ms) | Report Δ (s) | TCP Δ (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 60/180 s | both ways | 10 | 172.143 | 29.8 | 40.579 | all closed |
+| 3/9 s | home → cloud | 20 | 9.402 | 32.2 | 3.798 | 3.792 |
+| 3/9 s | cloud → home | 20 | 11.600 | 29.4 | 2.397 | 1.521 |
+| 3/9 s | both ways | 20 | 6.393 | 27.8 | 2.248 | 2.237 |
+| BFD 300 ms × 3 | home → cloud | 20 | 0.838 | 25.0 | 0.666 | 0.673 |
+| BFD 300 ms × 3 | cloud → home | 20 | 0.823 | 27.3 | 0.734 | 0.710 |
+| BFD 300 ms × 3 | both ways | 20 | 0.832 | 26.2 | 0.656 | 0.667 |
+
+* **With BFD, replies paused but met the 3 s deadline.** All 36,000 GETs
+  and 18,000 Reports succeeded in the 60 BFD trials above. The median
+  longest Report reply gap was still 1.565 s.
+* **One home daemon served both paths.** Killing it (F3a) left both routes
+  withdrawn and requests unrecovered at 30 s in 40/40 trials. Restarting
+  it (F3b) restored both primaries in 40/40. Cloud briefly used backup in
+  14, home in none. Median GET, Report and original-socket echo times from
+  injection were 5.386, 6.468 and 6.461 s respectively.
+* **Forwarding loss (F4)** left both primary routes installed in all 40
+  trials. Neither request stream recovered within 30 s.
 
 ## Limits
 
-No cells were removed from the design. The old tunnels shared an underlay.
-Here the paths share one host, with separate bridges and fresh sessions.
-Helper pairs alternate within a window, but fault directions use separate
-windows. BGP samples can miss short stale intervals. A CLI timeout can end
-a capture. Route events in one read share a timestamp, so a primary
-restoration time can be ambiguous when it coincides with a withdrawal.
+The [local lab](README.md) used fresh sessions and two WireGuard tunnels
+on separate Docker bridges on [one host](environment.md).
+The old tunnels shared an underlay. All [planned cells](matrix.md) ran.
+Only the six baseline cells test 230 s. Fault directions ran in separate
+windows. One-second BGP samples can miss brief stale states. Route events
+read together share a timestamp. Report tests acknowledgement only.

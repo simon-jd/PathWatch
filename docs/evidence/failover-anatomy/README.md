@@ -2,6 +2,9 @@
 
 See [findings and limits](findings.md) for the 230 s replay, route
 changes, application recovery and detection of forwarding failures.
+The [route table](tables.md#route-changes), [matched controls](tables.md#matched-baseline-comparisons)
+and [traffic table](tables.md#application-impact-and-f4-detection) cover
+the full matrix.
 
 Run one lab at a time. It creates four containers and four internal Docker
 bridges. Nothing is published on the host. It uses no deployed addresses,
@@ -158,3 +161,23 @@ an inapplicable field. No missing delay contributes a zero.
   switched. Without a joint switch, E uses fault application as its reference.
   Alarm and alarm timeout include only F4 trials with stable control checks.
   Subtract Stable F4 from OK for control exceptions in those cells.
+
+## One-way deadline
+
+The 230 s one-way runs had no joint switch. These details come from the
+full traces behind the baseline rows. Each direction includes all five
+helper pairs. The separate ping-only replay is excluded.
+
+| Drop | Router staying on primary | Established with primary best / samples | Last-read age at final sample | GET successes by cutoff / after cutoff |
+| --- | --- | ---: | --- | ---: |
+| F1a, home → cloud | home | 2,292 / 2,292 | 178–179 s | 0 / 273 |
+| F1b, cloud → home | cloud | 2,292 / 2,292 | 178–179 s | 0 / 272 |
+
+For each run, take the primary neighbor in the router's BGP samples
+entirely inside the fault window. Check `bgpState` and the path's
+`bestpath.overall` for that peer. In every run, `messageStats.keepalivesRecv`
+increased by one between the first and last samples. The first sample
+showing the increase ended between +50.850 and +51.197 s. Read
+`bgpTimerLastRead` in milliseconds from the last sample. For GETs in
+`client-load.jsonl`, select slots due inside the window with code `200`
+and split by whether `end_ns` exceeded `fault.json`'s `cutoff_ns`.

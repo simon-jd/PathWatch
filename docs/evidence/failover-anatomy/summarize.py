@@ -182,9 +182,38 @@ def main():
             print(json.dumps(run, separators=(",", ":")))
     else:
         routing, traffic, controls = tables(read_rows(args.source))
-        print("## Route changes\n\n" + routing)
-        print("### Matched baseline comparisons\n\n" + controls)
-        print("## Application impact and F4 detection\n\n" + traffic, end="")
+        print("""# Local failover results
+
+[Findings](findings.md) · [Faults and timers](matrix.md) · [Column guide and reproduction](README.md#rebuild-the-tables) · [Trial records](trials.jsonl)
+
+Times are **median milliseconds (observations)**. A dash means no observation
+or no applicable event. OK and Failed count captures. Pairs counts matched
+helper on/off repetitions. Each pair appears in both GR rows.
+
+## Route changes
+
+S/P/L counts switches, continuous primary routes and withdrawals without
+a switch. Stale counts trials with a sampled stale primary path. Both is
+the first time both routers used backup. H/C/T/– counts first NOTIFICATION
+senders (home, cloud, tie, none observed).
+""")
+        print(routing)
+        print("""### Matched baseline comparisons
+
+Both primary counts refer to home retaining the primary for all 230 s.
+Each row compares the indicated fault and GR mode with its matched control.
+""")
+        print(controls)
+        print("""## Application impact and F4 detection
+
+N/R/U counts trials with no failed calls, recovery or no recovery by cutoff.
+Recovery is measured from injection. Δ measures a fresh success after both
+routers switched, relative to that switch. Gaps marked ≥ are unfinished.
+TCP E/C/U counts echo, closed or unconfirmed. Without a joint switch, E
+only shows an echo after fault application. Alarm times and timeouts cover
+stable F4 trials only.
+""")
+        print(traffic, end="")
 
 
 if __name__ == "__main__":

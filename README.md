@@ -60,11 +60,15 @@ a single backend, so load-balancing algorithms are not compared.
 
 ### What happened in the 230 s failover timeout?
 
-The [local reconstruction](docs/evidence/failover-anatomy/findings.md) tests
-one-way loss and FRR graceful restart helper mode separately. It tracks when
-both routers switch, when GET and gRPC Report succeed again and whether a
-TCP socket survives. [Reproduce the lab](docs/evidence/failover-anatomy/README.md)
-on one Linux host without a cloud deployment.
+In the [local reconstruction](docs/evidence/failover-anatomy/findings.md)
+on FRR 8.4.4 with 60/180 s BGP timers and no BFD, dropping only
+home-to-cloud traffic on the primary kept home on that route for 230 s
+with graceful restart helper on (5/5) and off (5/5).
+With two-way loss both routers switched in all ten trials. From that
+switch, median time to a fresh GET was 29.8 ms and to a gRPC Report was
+40.579 s. The original TCP echo socket closed in all ten. The archived
+run lacks the exact rule and live helper state.
+[Reproduce the lab](docs/evidence/failover-anatomy/README.md) on one Linux host.
 
 ## Running it
 
