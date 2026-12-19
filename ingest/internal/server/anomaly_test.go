@@ -201,7 +201,8 @@ func TestAnomaly_StableReadWaitsForCommitAndRejectsFrozen(t *testing.T) {
 func TestAnomaly_MainRuntime(t *testing.T) {
 	cfg, st, _ := fixture(t)
 	base := now.Add(-time.Hour).Truncate(5 * time.Minute)
-	for i, ms := range []int64{50, 50, 80} {
+	// Cross the runtime's default H=12 with a 14-sigma shift.
+	for i, ms := range []int64{50, 50, 120} {
 		r := batch(fmt.Sprint("runtime", i), 1)
 		r.Results[0].StartedAt = timestamppb.New(base.Add(time.Duration(i) * 5 * time.Minute))
 		r.Results[0].PhasesNanoseconds["connect"] = ms * 1e6
@@ -519,7 +520,9 @@ func TestAnomaly_AlertWaitDoesNotBlockIngest(t *testing.T) {
 func TestAnomaly_PendingCapacityRetainsCursorAndEvents(t *testing.T) {
 	cfg, st, _ := fixture(t)
 	base := now.Add(-time.Hour).Truncate(5 * time.Minute)
-	for i, ms := range []int64{50, 50, 80, 80} {
+	// The second high window stays latched. A low window re-arms the
+	// detector before the second episode fills the one-event queue.
+	for i, ms := range []int64{50, 50, 80, 80, 20, 80} {
 		r := batch(fmt.Sprint("pendingcap", i), 1)
 		r.Results[0].StartedAt = timestamppb.New(base.Add(time.Duration(i) * 5 * time.Minute))
 		r.Results[0].PhasesNanoseconds["connect"] = ms * 1e6
@@ -535,7 +538,7 @@ func TestAnomaly_PendingCapacityRetainsCursorAndEvents(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	tick := base.Add(20 * time.Minute)
+	tick := base.Add(30 * time.Minute)
 	if e = job.Tick(context.Background(), tick); e == nil || !strings.Contains(e.Error(), "pending capacity") {
 		t.Fatalf("capacity error=%v", e)
 	}

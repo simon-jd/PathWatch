@@ -1,6 +1,9 @@
 <clickhouse>
  <max_server_memory_usage>1610612736</max_server_memory_usage>
- <max_thread_pool_size>128</max_thread_pool_size>
+ <!-- Match the bounded query pools in infra/modules/clickhouse. -->
+ <max_thread_pool_size>512</max_thread_pool_size>
+ <thread_pool_queue_size>512</thread_pool_queue_size>
+ <max_thread_pool_free_size>128</max_thread_pool_free_size>
  <background_schedule_pool_size>8</background_schedule_pool_size>
  <background_pool_size>16</background_pool_size>
  <background_move_pool_size>2</background_move_pool_size>

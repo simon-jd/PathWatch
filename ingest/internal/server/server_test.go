@@ -131,14 +131,23 @@ func dumpServerState() {
 
 func sql(t *testing.T, db, q string) string {
 	t.Helper()
-	req, _ := http.NewRequest("POST", endpoint+"/?database="+db, strings.NewReader(q))
+	// A healthy /ping does not guarantee a worker is available for SQL.
+	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, "POST", endpoint+"/?database="+db, strings.NewReader(q))
+	if err != nil {
+		t.Fatal(err)
+	}
 	req.SetBasicAuth("default", "task08-local-test")
 	r, e := http.DefaultClient.Do(req)
 	if e != nil {
 		t.Fatal(e)
 	}
 	defer r.Body.Close()
-	b, _ := io.ReadAll(r.Body)
+	b, err := io.ReadAll(r.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if r.StatusCode != 200 {
 		t.Fatalf("SQL %s: %s", q, b)
 	}
