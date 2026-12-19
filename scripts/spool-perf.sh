@@ -16,12 +16,18 @@ for rev in "$before" "$after"; do
   source_dir="$work/$rev"
   mkdir "$source_dir"
   git archive "$rev" go.mod go.sum probe/internal/result probe/internal/spool | tar -xf - -C "$source_dir"
-  cp probe/internal/spool/recovery_perf_test.go "$source_dir/probe/internal/spool"
+  cp probe/internal/spool/recovery_perf_test.go probe/internal/spool/retire_trace_test.go "$source_dir/probe/internal/spool"
   (cd "$source_dir"; go test -c -trimpath -o run ./probe/internal/spool)
+  "$source_dir/run" -test.v -test.run '^TestSpoolTrace$' | tee "$out/$rev.trace.log" | sed -n 's/^TRACE //p' > "$out/$rev.trace"
+  test -s "$out/$rev.trace"
+  if [[ ${TRACE_ONLY:-0} == 1 ]]; then continue; fi
   SPOOL_BENCH_REV="$rev" SPOOL_BENCH_PROFILE="$out/$rev.cpu" run "$rev" >>"$out/profiles.jsonl"
   go tool pprof -top -cum -nodecount=40 "$source_dir/run" "$out/$rev.cpu" > "$out/$rev.cpu.txt"
   go tool pprof -top -alloc_space -nodecount=40 "$source_dir/run" "$out/$rev.cpu.alloc" > "$out/$rev.alloc.txt"
 done
+cmp "$out/$before.trace" "$out/$after.trace"
+cat "$out/$after.trace"
+if [[ ${TRACE_ONLY:-0} == 1 ]]; then exit 0; fi
 for pair in {1..6}; do
   revisions=("$before" "$after")
   if ((pair % 2 == 0)); then revisions=("$after" "$before"); fi
@@ -29,12 +35,4 @@ for pair in {1..6}; do
     SPOOL_BENCH_REV="$rev" run "$rev" >>"$out/runs.jsonl"
   done
 done
-python3 - "$out/runs.jsonl" <<'PY'
-import json,sys,statistics
-runs=list(map(json.loads,open(sys.argv[1])))
-assert len(runs)==12 and len({r['data_sha256'] for r in runs})==1
-for rev in dict.fromkeys(r['sha'] for r in runs):
-    side=[r for r in runs if r['sha']==rev]
-    assert len(side)==6 and all(r['batches']==1024 and r['results_per_batch']==128 and not r['profile'] for r in side)
-    print(rev, 'median results/s', statistics.median(r["results_per_second"] for r in side))
-PY
+python3 scripts/summarize-spool.py "$out/runs.jsonl"
