@@ -1,0 +1,52 @@
+name: Durable spool comparison
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - name: Record CPU, storage and replay revision
+        shell: bash
+        run: |
+          mkdir -p evidence/tmp
+          filesystem=$(findmnt -n -T evidence/tmp -o FSTYPE)
+          case "$filesystem" in tmpfs|ramfs) echo "A disk-backed spool is required"; exit 1;; esac
+          {
+            git rev-parse HEAD
+            go version
+            grep '^PRETTY_NAME=' /etc/os-release
+            uname -srm
+            lscpu | grep -E '^(Model name|CPU\(s\)|Thread\(s\) per core):'
+            grep '^MemTotal:' /proc/meminfo
+            echo "Filesystem: $filesystem"
+            lsblk -d -o NAME,SIZE,ROTA,MODEL
+          } | tee evidence/system.txt
+      - name: Compare the same outage, reopen and durable ACK workload
+        shell: bash
+        run: |
+          export TMPDIR="$PWD/evidence/tmp"
+          bash scripts/spool-perf.sh 52e76d064c9d009d2bb0f4e2b8987a7c6f00857b evidence/replay | tee evidence/summary.txt
+      - name: Check for races independently of the measurement
+        run: go test -count=1 -race ./probe/...
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: spool-replay
+          path: |
+            evidence/*.txt
+            evidence/replay/*.jsonl
+            evidence/replay/*.txt
+            evidence/replay/*.trace
