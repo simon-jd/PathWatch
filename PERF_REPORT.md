@@ -79,3 +79,29 @@ To repeat the full protocol on a suitable Linux host, run from a checkout on ext
 mkdir .bench-tmp
 TMPDIR="$PWD/.bench-tmp" taskset -c 4-7,16,17 bash scripts/spool-perf.sh 52e76d064c9d009d2bb0f4e2b8987a7c6f00857b linux-results
 ~~~
+
+## Two independent Linux replications
+
+After the thermal stop, two fresh GitHub-hosted runners each completed all six alternating pairs and the probe race suite. Both used the original A and B revisions, eight warmup and cooldown cycles, Go 1.27.3 with GOMAXPROCS=6, four virtual CPUs, Ubuntu 24.04.5, kernel 7.0.0-1020-azure and ext4 on the MSFT NVMe virtual device. Each runner measured both arms on the same disk. Neither result is combined with the interrupted series.
+
+- [Run 1](https://github.com/simon-jd/PathWatch/actions/runs/50549414634) used AMD EPYC 9V45. [Machine record, raw measurements and profiles](docs/evidence/spool-perf/hosted/50549414634/)
+- [Run 2](https://github.com/simon-jd/PathWatch/actions/runs/50549680976) used Intel Xeon Platinum 8573C. [Machine record, raw measurements and profiles](docs/evidence/spool-perf/hosted/50549680976/)
+
+| Run | Arm | Append P50 / P95 / P99 / P99.9, ms | Next + ACK P50 / P95 / P99 / P99.9, ms | Results/s | CV | Allocated MiB | Allocations |
+|---|---|---|---|---:|---:|---:|---:|
+| 1 | A | 1.483 / 1.996 / 16.440 / 21.861 | 1.431 / 1.894 / 15.446 / 21.717 | 34,343 | 9.1% | 798.4 | 5,284,648 |
+| 1 | B | 1.188 / 1.513 / 13.047 / 25.723 | 1.096 / 1.369 / 10.249 / 28.202 | 39,961 | 11.8% | 560.0 | 2,025,124 |
+| 2 | A | 2.094 / 2.819 / 14.474 / 21.454 | 2.081 / 2.726 / 10.751 / 20.867 | 25,217 | 2.9% | 801.3 | 5,284,842 |
+| 2 | B | 1.700 / 2.112 / 6.695 / 20.543 | 1.608 / 2.035 / 8.882 / 19.000 | 31,265 | 3.3% | 560.8 | 2,025,182 |
+
+Median throughput rose 16.4% and 24.0%, improving in six of six pairs on each runner (two-sided sign p = 0.03125 per runner under independent pairs). Next + ACK p99 improved in five of six pairs per runner. P99.9 changed direction across machines, increasing 29.9% on run 1 and decreasing 9.0% on run 2. The tail remains sensitive to storage stalls. Reopen time rose 1.5% and 0.6%.
+
+In the separate original profiles, append and drain together accounted for 95.4% and 93.7% of measured time. Cleanup covered 33.16% and 29.17% of sampled CPU respectively. Removing per-commit directory scans cut allocations 61.7% on each runner while preserving file and directory barriers. The full result digest and the adversarial recovery trace matched the original macOS reference. The virtual disk benchmarks measure calls through the guest filesystem. They cannot establish physical power-loss behavior or predict a busy host's response times.
+
+Run the full comparison and race tests with `gh workflow run spool-replay.yml --ref main` from a checkout with Actions access. The workflow archives system metadata, result digests, timings and profiles as the `spool-replay` artifact. To review both archived series offline, run the following from the repository root.
+
+~~~bash
+for run in 50549414634 50549680976; do
+  python3 scripts/summarize-spool.py "docs/evidence/spool-perf/hosted/$run/runs.jsonl"
+done
+~~~

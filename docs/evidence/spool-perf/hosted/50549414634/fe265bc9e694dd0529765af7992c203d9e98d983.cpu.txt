@@ -1,0 +1,48 @@
+File: run
+Build ID: b8717dd641bfb46c64d51e41e9203c82d1eabea7
+Type: cpu
+Time: 2026-12-19 22:43:38 UTC
+Duration: 4.17s, Total samples = 1.93s (46.33%)
+Showing nodes accounting for 0.85s, 44.04% of 1.93s total
+Showing top 40 nodes out of 242
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      1.66s 86.01%  pathwatch.local/pathwatch/probe/internal/spool.TestSpoolRecoveryWorkload
+         0     0%     0%      1.66s 86.01%  testing.tRunner
+     0.74s 38.34% 38.34%      0.74s 38.34%  internal/runtime/syscall/linux.Syscall6
+         0     0% 38.34%      0.74s 38.34%  syscall.RawSyscall6
+         0     0% 38.34%      0.72s 37.31%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Append
+         0     0% 38.34%      0.64s 33.16%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).afterCommit
+         0     0% 38.34%      0.64s 33.16%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).cleanup
+         0     0% 38.34%      0.59s 30.57%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Next.func1
+         0     0% 38.34%      0.59s 30.57%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).ack
+         0     0% 38.34%      0.59s 30.57%  syscall.Syscall
+         0     0% 38.34%      0.56s 29.02%  pathwatch.local/pathwatch/probe/internal/spool.walk
+         0     0% 38.34%      0.43s 22.28%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 38.34%      0.43s 22.28%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).commit
+         0     0% 38.34%      0.36s 18.65%  os.(*File).Readdirnames
+     0.02s  1.04% 39.38%      0.36s 18.65%  os.(*File).readdir
+         0     0% 39.38%      0.35s 18.13%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).load
+         0     0% 39.38%      0.33s 17.10%  internal/poll.(*FD).ReadDirent
+         0     0% 39.38%      0.33s 17.10%  syscall.Getdents
+         0     0% 39.38%      0.33s 17.10%  syscall.ReadDirent (inline)
+         0     0% 39.38%      0.31s 16.06%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).atomicWrite
+         0     0% 39.38%      0.30s 15.54%  runtime.systemstack
+         0     0% 39.38%      0.26s 13.47%  encoding/json.Unmarshal (inline)
+         0     0% 39.38%      0.26s 13.47%  encoding/json/v2.Unmarshal
+     0.01s  0.52% 39.90%      0.26s 13.47%  encoding/json/v2.makeSliceArshaler.func2
+     0.08s  4.15% 44.04%      0.26s 13.47%  encoding/json/v2.makeStructArshaler.func2
+         0     0% 44.04%      0.26s 13.47%  encoding/json/v2.marshalEncode
+         0     0% 44.04%      0.26s 13.47%  encoding/json/v2.unmarshalDecode
+         0     0% 44.04%      0.24s 12.44%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 44.04%      0.24s 12.44%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 44.04%      0.24s 12.44%  runtime.gcBgMarkWorker
+         0     0% 44.04%      0.24s 12.44%  runtime.gcBgMarkWorker.func2
+         0     0% 44.04%      0.24s 12.44%  runtime.gcDrain
+         0     0% 44.04%      0.23s 11.92%  encoding/json.Marshal (inline)
+         0     0% 44.04%      0.23s 11.92%  encoding/json/v2.Marshal
+         0     0% 44.04%      0.21s 10.88%  os.ignoringEINTR (inline)
+         0     0% 44.04%      0.20s 10.36%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).cleanup.func1
+         0     0% 44.04%      0.19s  9.84%  pathwatch.local/pathwatch/probe/internal/spool.Open
+         0     0% 44.04%      0.19s  9.84%  pathwatch.local/pathwatch/probe/internal/spool.mustOpen
+         0     0% 44.04%      0.16s  8.29%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Next
+         0     0% 44.04%      0.16s  8.29%  runtime.gcDrainMarkWorkerIdle (inline)

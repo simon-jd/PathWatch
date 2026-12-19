@@ -1,0 +1,48 @@
+File: run
+Build ID: b5d4e74b88b8891612ca6468f4bef98491951cbd
+Type: alloc_space
+Time: 2026-12-19 22:46:49 UTC
+Showing nodes accounting for 602.19MB, 98.39% of 612.05MB total
+Dropped 72 nodes (cum <= 3.06MB)
+Showing top 40 nodes out of 49
+      flat  flat%   sum%        cum   cum%
+  140.94MB 23.03% 23.03%   140.94MB 23.03%  io.ReadAll
+  140.25MB 22.92% 45.94%   140.25MB 22.92%  bytes.Clone (inline)
+   96.96MB 15.84% 61.78%    96.96MB 15.84%  reflect.growslice
+   62.23MB 10.17% 71.95%    66.23MB 10.82%  pathwatch.local/pathwatch/probe/internal/spool.samples
+   43.84MB  7.16% 79.11%    43.84MB  7.16%  bytes.growSlice
+   40.01MB  6.54% 85.65%    40.01MB  6.54%  reflect.mapassign_faststr0
+   21.58MB  3.53% 89.18%   137.71MB 22.50%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Append
+   21.06MB  3.44% 92.62%    98.37MB 16.07%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).ack
+   12.50MB  2.04% 94.66%    12.50MB  2.04%  reflect.makemap
+       9MB  1.47% 96.13%        9MB  1.47%  encoding/json/v2.makeString
+    7.50MB  1.23% 97.36%     7.50MB  1.23%  reflect.unsafe_New
+    3.28MB  0.54% 97.89%     3.28MB  0.54%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    2.50MB  0.41% 98.30%        4MB  0.65%  fmt.Sprintf
+    0.54MB 0.088% 98.39%     6.34MB  1.04%  encoding/json/v2.makeStructArshaler.func2
+         0     0% 98.39%    43.84MB  7.16%  bytes.(*Buffer).Write
+         0     0% 98.39%    43.84MB  7.16%  bytes.(*Buffer).grow
+         0     0% 98.39%    45.84MB  7.49%  encoding/json.(*Encoder).Encode
+         0     0% 98.39%   144.59MB 23.62%  encoding/json.Marshal (inline)
+         0     0% 98.39%   163.97MB 26.79%  encoding/json.Unmarshal (inline)
+         0     0% 98.39%     3.28MB  0.54%  encoding/json/internal/jsonwire.AppendQuote
+         0     0% 98.39%   144.59MB 23.62%  encoding/json/v2.Marshal
+         0     0% 98.39%   163.97MB 26.79%  encoding/json/v2.Unmarshal
+         0     0% 98.39%    58.01MB  9.48%  encoding/json/v2.makeMapArshaler.func3
+         0     0% 98.39%     6.34MB  1.04%  encoding/json/v2.makeSliceArshaler.func2
+         0     0% 98.39%   163.97MB 26.79%  encoding/json/v2.makeSliceArshaler.func3
+         0     0% 98.39%     3.28MB  0.54%  encoding/json/v2.makeStringArshaler.func1
+         0     0% 98.39%        9MB  1.47%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 98.39%   163.97MB 26.79%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 98.39%     6.34MB  1.04%  encoding/json/v2.marshalEncode
+         0     0% 98.39%     7.50MB  1.23%  encoding/json/v2.newAddressableValue
+         0     0% 98.39%   163.97MB 26.79%  encoding/json/v2.unmarshalDecode
+         0     0% 98.39%   147.40MB 24.08%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Next
+         0     0% 98.39%    98.37MB 16.07%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Next.func1
+         0     0% 98.39%   146.09MB 23.87%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).commit
+         0     0% 98.39%   305.91MB 49.98%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).load
+         0     0% 98.39%    43.84MB  7.16%  pathwatch.local/pathwatch/probe/internal/spool.(*boundedBuffer).Write
+         0     0% 98.39%   159.51MB 26.06%  pathwatch.local/pathwatch/probe/internal/spool.Open
+         0     0% 98.39%   610.38MB 99.73%  pathwatch.local/pathwatch/probe/internal/spool.TestSpoolRecoveryWorkload
+         0     0% 98.39%     3.06MB   0.5%  pathwatch.local/pathwatch/probe/internal/spool.TestSpoolRecoveryWorkload.func1
+         0     0% 98.39%   159.51MB 26.06%  pathwatch.local/pathwatch/probe/internal/spool.mustOpen

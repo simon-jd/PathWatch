@@ -1,0 +1,49 @@
+File: run
+Build ID: b8717dd641bfb46c64d51e41e9203c82d1eabea7
+Type: cpu
+Time: 2026-12-19 22:46:23 UTC
+Duration: 5.21s, Total samples = 2.64s (50.69%)
+Showing nodes accounting for 0.98s, 37.12% of 2.64s total
+Dropped 105 nodes (cum <= 0.01s)
+Showing top 40 nodes out of 195
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      2.30s 87.12%  pathwatch.local/pathwatch/probe/internal/spool.TestSpoolRecoveryWorkload
+         0     0%     0%      2.30s 87.12%  testing.tRunner
+         0     0%     0%      0.89s 33.71%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Append
+         0     0%     0%      0.77s 29.17%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).afterCommit
+         0     0%     0%      0.77s 29.17%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).cleanup
+         0     0%     0%      0.73s 27.65%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Next.func1
+         0     0%     0%      0.73s 27.65%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).ack
+         0     0%     0%      0.70s 26.52%  pathwatch.local/pathwatch/probe/internal/spool.walk
+         0     0%     0%      0.68s 25.76%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).load
+     0.66s 25.00% 25.00%      0.66s 25.00%  internal/runtime/syscall/linux.Syscall6
+         0     0% 25.00%      0.66s 25.00%  syscall.RawSyscall6
+     0.01s  0.38% 25.38%      0.58s 21.97%  syscall.Syscall
+         0     0% 25.38%      0.53s 20.08%  encoding/json.Unmarshal (inline)
+         0     0% 25.38%      0.53s 20.08%  encoding/json/v2.Unmarshal
+         0     0% 25.38%      0.53s 20.08%  encoding/json/v2.unmarshalDecode
+         0     0% 25.38%      0.49s 18.56%  encoding/json/v2.makeSliceArshaler.func3
+     0.06s  2.27% 27.65%      0.49s 18.56%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 27.65%      0.43s 16.29%  os.(*File).Readdirnames
+     0.07s  2.65% 30.30%      0.43s 16.29%  os.(*File).readdir
+     0.11s  4.17% 34.47%      0.42s 15.91%  encoding/json/v2.makeStructArshaler.func2
+         0     0% 34.47%      0.42s 15.91%  encoding/json/v2.marshalEncode
+         0     0% 34.47%      0.41s 15.53%  encoding/json/v2.makeSliceArshaler.func2
+         0     0% 34.47%      0.41s 15.53%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).commit
+         0     0% 34.47%      0.38s 14.39%  runtime.systemstack
+         0     0% 34.47%      0.37s 14.02%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).atomicWrite
+         0     0% 34.47%      0.34s 12.88%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).Next
+         0     0% 34.47%      0.34s 12.88%  pathwatch.local/pathwatch/probe/internal/spool.Open
+         0     0% 34.47%      0.34s 12.88%  pathwatch.local/pathwatch/probe/internal/spool.mustOpen
+         0     0% 34.47%      0.33s 12.50%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 34.47%      0.32s 12.12%  runtime.gcBgMarkWorker
+         0     0% 34.47%      0.32s 12.12%  runtime.gcBgMarkWorker.func2
+     0.02s  0.76% 35.23%      0.32s 12.12%  runtime.gcDrain
+         0     0% 35.23%      0.29s 10.98%  internal/poll.(*FD).ReadDirent
+         0     0% 35.23%      0.29s 10.98%  syscall.Getdents
+         0     0% 35.23%      0.29s 10.98%  syscall.ReadDirent (inline)
+         0     0% 35.23%      0.26s  9.85%  pathwatch.local/pathwatch/probe/internal/spool.(*Spool).cleanup.func1
+     0.01s  0.38% 35.61%      0.25s  9.47%  runtime.mallocgc
+         0     0% 35.61%      0.24s  9.09%  runtime.gcDrainMarkWorkerIdle (inline)
+     0.04s  1.52% 37.12%      0.24s  9.09%  runtime.scanObject
+         0     0% 37.12%      0.23s  8.71%  encoding/json.Marshal (inline)
