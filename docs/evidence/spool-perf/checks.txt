@@ -1,0 +1,51 @@
+Linux amd64  Go 1.27.3
+$ make -k test check
+make test: all offline suites passed
+$ go test -race -count=1 ./probe/...
+ok  	pathwatch.local/pathwatch/probe/cmd/probe	3.551s
+ok  	pathwatch.local/pathwatch/probe/internal/dnsprobe	1.586s
+ok  	pathwatch.local/pathwatch/probe/internal/httpprobe	1.155s
+ok  	pathwatch.local/pathwatch/probe/internal/report	1.795s
+ok  	pathwatch.local/pathwatch/probe/internal/resolve	1.029s
+ok  	pathwatch.local/pathwatch/probe/internal/schedule	1.010s
+ok  	pathwatch.local/pathwatch/probe/internal/spool	1.143s
+ok  	pathwatch.local/pathwatch/probe/internal/tcpprobe	1.009s
+ok  	pathwatch.local/pathwatch/probe/internal/tlsprobe	1.451s
+ok  	pathwatch.local/pathwatch/probe/internal/traceprobe	1.188s
+$ go test -count=1 -v -timeout 20m ./ingest/internal/server
+--- PASS: TestAnomaly_ClosedMergedWindowsAndDelayed503RestartDelivery (0.73s)
+--- PASS: TestAnomaly_StableReadWaitsForCommitAndRejectsFrozen (0.19s)
+--- PASS: TestAnomaly_MainRuntime (1.13s)
+--- PASS: TestAnomaly_EventWriteLossIsLogicallyIdempotent (0.36s)
+--- PASS: TestAnomaly_GapsClosedWindowAndCapacity (0.69s)
+--- PASS: TestAnomaly_StateFailureAndCorruption (0.22s)
+--- PASS: TestAnomaly_AlertWaitDoesNotBlockIngest (0.47s)
+--- PASS: TestAnomaly_PendingCapacityRetainsCursorAndEvents (0.59s)
+--- PASS: TestAnomaly_RestartPreservesPartialCUSUM (0.49s)
+--- PASS: TestAnomaly_StateRejectsOtherOwnerAndSurvivesCHRestart (2.24s)
+--- PASS: TestClickHouseFixturePoolParity (0.00s)
+--- PASS: TestFaultProxy_EarlyExitReleasesBlockedHandler (0.00s)
+--- PASS: TestFaultProxy_ForwardAndResponseLossReleaseUpstream (0.00s)
+--- PASS: TestFaultProxy_ForwardErrorsReleaseResources (0.00s)
+--- PASS: TestMonitorCommittedCurrentWindowOnly (0.15s)
+--- PASS: TestMonitorUncertainCommitFailsClosed (0.04s)
+--- PASS: TestMonitorRealDynamicProbeCheck (0.14s)
+--- SKIP: TestAnomaly_ReplayRecordedPathChange (0.00s)
+--- PASS: TestIngest_DedupBatch (0.09s)
+--- PASS: TestIngest_RejectsClockSkew (0.04s)
+--- PASS: TestQuantilesMV (0.12s)
+--- PASS: TestIngest_ConcurrentConflictAndRestart (0.18s)
+--- PASS: TestIngest_ValidationNoWrites (0.23s)
+--- PASS: TestIngest_AckLossRequiresRestartFence (2.33s)
+--- PASS: TestIngest_RunningWriterRejectsCHRestart (2.80s)
+--- PASS: TestIngest_PartialMVFailureRecovery (2.34s)
+--- PASS: TestIngest_OwnershipAndDBReplacement (0.04s)
+--- PASS: TestIngest_RawFidelityAndMissingPrimary (0.09s)
+--- SKIP: TestCrashWorker (0.00s)
+--- PASS: TestIngest_SIGKILLAfterRawAndMVBeforeACK (3.56s)
+--- PASS: TestIngest_LateSessionWriteRejectedAfterRestart (2.26s)
+--- PASS: TestIngest_RecoveryMutationResponseLoss (5.82s)
+--- PASS: TestIngest_CapacityRejectsWithoutEviction (0.20s)
+--- PASS: TestTransport_SecureDefault (0.00s)
+--- PASS: TestTransport_RealTLSReportAndMessageBound (0.22s)
+ok  	pathwatch.local/pathwatch/ingest/internal/server	40.560s

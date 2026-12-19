@@ -11,6 +11,8 @@ router. The goal was to build each layer and measure it under failure: route
 convergence, outage backfill, proxy overhead against Envoy and NGINX, canary rollback,
 and BGP incident detection.
 
+[Probe spool performance, failure handling and replay of 131,072 results](PERF_REPORT.md)
+
 ## Architecture
 
 ```
