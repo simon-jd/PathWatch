@@ -52,3 +52,30 @@ python3 scripts/summarize-spool.py docs/evidence/spool-perf/mac/runs.jsonl
 go test -race -count=1 ./probe/...
 PATHWATCH_TEST_DOCKER=1 make test check
 ~~~
+
+## Supplemental Linux runs under disk contention
+
+The same two revisions and full workload also ran on Ubuntu 26.04.1, kernel 7.0.0-48-generic, Go 1.27.3 amd64 and an Intel Core i9-13900K. The host had 24 cores, 32 logical CPUs, 123 GiB of RAM visible to Linux and a Samsung SSD 980 PRO 2 TB ext4 volume. CPU affinity was 4–7 and 16–17 with GOMAXPROCS=6.
+
+Host monitoring reported 100 °C at the critical threshold during the fourth pair. The active B run finished and further measurements stopped. The [seven completed trials](docs/evidence/spool-perf/linux/runs.jsonl) are below. Only the first three complete pairs enter the comparison. The final unmatched trial is retained. These runs are separate from the six macOS pairs.
+
+| Pair | Arm | Append P50 / P95 / P99 / P99.9, ms | Next + ACK P50 / P95 / P99 / P99.9, ms | Results/s | Allocated MiB | Allocations |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| 1 | A | 54.12 / 83.57 / 114.72 / 347.78 | 31.11 / 47.26 / 55.17 / 91.93 | 1,378 | 805.3 | 5,285,002 |
+| 1 | B | 42.22 / 71.43 / 127.55 / 289.64 | 32.30 / 57.33 / 85.13 / 134.47 | 1,503 | 566.0 | 2,025,534 |
+| 2 | B | 56.56 / 85.79 / 171.61 / 299.01 | 30.88 / 51.16 / 118.91 / 203.27 | 1,327 | 564.0 | 2,025,329 |
+| 2 | A | 43.42 / 72.86 / 132.07 / 233.47 | 32.89 / 56.39 / 70.87 / 183.55 | 1,498 | 802.9 | 5,285,017 |
+| 3 | A | 44.05 / 91.79 / 106.88 / 191.16 | 37.22 / 62.40 / 81.49 / 141.64 | 1,372 | 804.3 | 5,285,224 |
+| 3 | B | 44.13 / 79.27 / 110.36 / 159.98 | 53.85 / 70.63 / 117.74 / 171.37 | 1,256 | 565.2 | 2,025,361 |
+| Unpaired | B | 47.66 / 80.45 / 91.85 / 106.98 | 30.74 / 58.58 / 66.57 / 109.30 | 1,416 | 564.4 | 2,025,323 |
+
+All three pairs reduced heap traffic. Median allocations fell 61.7% and allocated bytes fell 29.7%. Median throughput **fell 3.7%** from 1,378 to 1,327 results/s with CVs of 5.0% and 9.3%. Median Next + ACK p99 increased from 70.9 to 117.7 ms. The [two profile passes](docs/evidence/spool-perf/linux/profiles.jsonl) lasted 100.3 and 103.5 s with [CPU samples](docs/evidence/spool-perf/linux/pprof.txt) covering only 4.64 and 5.29 CPU seconds. The [logical traces](docs/evidence/spool-perf/linux/trace.txt) and all replay digests matched the original measurements.
+
+Background jobs shared the host. The [one-minute load average](docs/evidence/spool-perf/linux/load.csv) ranged from 16.95 to 44.81. [System-wide disk samples](docs/evidence/spool-perf/linux/io.csv) recorded mean flush waits of 2.95–5.77 ms per ten-second interval. These counters include unrelated work. [Finish markers](docs/evidence/spool-perf/linux/observations.csv) align each trial with the two elapsed-time clocks using output timestamps. The noisy Linux results reinforce the allocation finding and limit confidence in any general latency gain.
+
+To repeat the full protocol on a suitable Linux host, run from a checkout on ext4 with the same CPU IDs available. The script includes all six pairs. The early stop was specific to the observed host condition.
+
+~~~bash
+mkdir .bench-tmp
+TMPDIR="$PWD/.bench-tmp" taskset -c 4-7,16,17 bash scripts/spool-perf.sh 52e76d064c9d009d2bb0f4e2b8987a7c6f00857b linux-results
+~~~
