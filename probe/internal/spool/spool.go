@@ -60,6 +60,7 @@ type Spool struct {
 	bytes  int64
 	closed bool
 	poison error
+	sweep  bool // retry orphan cleanup after a failed disk write
 }
 
 // Open takes a nonblocking OS file lock, validates every committed batch and
@@ -183,6 +184,9 @@ func (s *Spool) Append(rs []result.Result) error {
 		next.Entries = next.Entries[1:]
 		next.Dropped++
 	}
+	// Only this prefix can become unreachable. The newly appended batch
+	// always fits by itself, so the prefix never includes the new entry.
+	retired := s.state.Entries[:len(s.state.Entries)+1-len(next.Entries)]
 	// No eviction is committed until both the candidate and manifest are durable.
 	renamed, err := s.atomicWrite(id+".batch", data)
 	if err != nil {
@@ -192,12 +196,13 @@ func (s *Spool) Append(rs []result.Result) error {
 		return err
 	}
 	if err = s.commit(next, total); err != nil {
+		s.sweep = true
 		if !errors.Is(err, ErrUncertain) {
 			_ = os.Remove(filepath.Join(s.dir, id+".batch"))
 		}
 		return err
 	}
-	return s.afterCommit()
+	return s.afterCommit(retired)
 }
 
 // Next returns an isolated, ordered snapshot. ACK is idempotent and bound to
@@ -227,11 +232,12 @@ func (s *Spool) ack(id string) error {
 	if len(s.state.Entries) == 0 || s.state.Entries[0].ID != id {
 		return nil
 	}
+	retired := s.state.Entries[:1]
 	next := manifest{Version: 1, Dropped: s.state.Dropped, Entries: append([]entry(nil), s.state.Entries[1:]...)}
 	if err := s.commit(next, s.bytes-s.state.Entries[0].Size); err != nil {
 		return err
 	}
-	return s.afterCommit()
+	return s.afterCommit(retired)
 }
 func (s *Spool) commit(next manifest, total int64) error {
 	data, err := json.Marshal(next)
@@ -253,8 +259,31 @@ func (s *Spool) commit(next manifest, total int64) error {
 	s.bytes = total
 	return nil
 }
-func (s *Spool) afterCommit() error {
-	if err := s.cleanup(); err != nil {
+
+// The directory has one writer for the lifetime of the file lock. Open
+// already reconciled it, so a successful transaction needs to unlink only
+// the entries removed by the durable manifest. A failed write can leave
+// unreferenced candidates or temporary files, requiring a full sweep.
+func (s *Spool) retire(old []entry) error {
+	if s.sweep {
+		if err := s.cleanup(); err != nil {
+			return err
+		}
+		s.sweep = false
+		return nil
+	}
+	if len(old) == 0 {
+		return nil
+	}
+	for _, e := range old {
+		if err := os.Remove(filepath.Join(s.dir, e.ID+".batch")); err != nil {
+			return err
+		}
+	}
+	return syncDir(s.dir)
+}
+func (s *Spool) afterCommit(retired []entry) error {
+	if err := s.retire(retired); err != nil {
 		s.poison = fmt.Errorf("transaction committed; cleanup failed, close and reopen: %w", err)
 		return s.poison
 	}
@@ -305,6 +334,11 @@ func (s *Spool) cleanup() error {
 // atomicWrite never removes the previous destination on a pre-rename failure.
 // renamed distinguishes uncertain post-rename durability from a failed write.
 func (s *Spool) atomicWrite(name string, data []byte) (renamed bool, err error) {
+	defer func() {
+		if err != nil {
+			s.sweep = true
+		}
+	}()
 	f, err := os.CreateTemp(s.dir, ".pw-tmp-")
 	if err != nil {
 		return false, err
